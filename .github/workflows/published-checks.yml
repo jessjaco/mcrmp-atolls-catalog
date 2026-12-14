@@ -1,0 +1,76 @@
+# Check the published catalog: documented queries run, and the bucket's
+# metadata matches main. Runs weekly (the source is a fixed 2023 release),
+# after each publish, and on demand. One issue stays open while it fails.
+name: Published checks
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_run:
+    workflows: [Publish]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      failed: ${{ steps.result.outputs.failed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Documented queries
+        id: queries
+        continue-on-error: true
+        run: uv run tests/check_doc_queries.py
+
+      - name: Published metadata matches main
+        id: sync
+        continue-on-error: true
+        run: python3 tools/check_sync.py
+
+      - name: Result
+        id: result
+        env:
+          QUERIES: ${{ steps.queries.outcome }}
+          SYNC: ${{ steps.sync.outcome }}
+        run: |
+          if [ "$QUERIES" = success ] && [ "$SYNC" = success ]; then
+            echo "failed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  report:
+    needs: checks
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      FAILED: ${{ needs.checks.outputs.failed }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TITLE: "Published catalog checks failing"
+    steps:
+      - name: Open, update or close the tracking issue
+        run: |
+          number=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number')
+          if [ "$FAILED" = true ]; then
+            if [ -n "$number" ]; then
+              gh issue comment "$number" --body "Still failing: $RUN_URL"
+            else
+              gh issue create --title "$TITLE" --body "A documented query or the metadata sync check failed: $RUN_URL"
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "Passing again: $RUN_URL"
+          fi

@@ -1,0 +1,81 @@
+{
+  "version": 8,
+  "name": "Reef and depth",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../mcrmp-atolls-geomorphology.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "rb_depth_class-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "geomorphology",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "rb_depth_class"
+          ],
+          "deep_non_reef",
+          "#0b2e59",
+          "deep_reef",
+          "#6a51a3",
+          "variable_depth_non_reef",
+          "#3a7ebf",
+          "variable_depth_reef",
+          "#c2549d",
+          "shallow_non_reef",
+          "#8fd3e8",
+          "shallow_reef",
+          "#ff9a3c",
+          "land",
+          "#4c8c2b",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "atoll-markers",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "atolls",
+      "maxzoom": 8,
+      "paint": {
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          2,
+          7,
+          5
+        ],
+        "circle-color": "#ff6f3c",
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 0.75,
+        "circle-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          1,
+          8,
+          0
+        ]
+      }
+    }
+  ]
+}

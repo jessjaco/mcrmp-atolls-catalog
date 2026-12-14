@@ -1,0 +1,187 @@
+{
+  "type": "Collection",
+  "id": "classification",
+  "stac_version": "1.1.0",
+  "description": "The publisher's definition of the Level 1 to Level 5 attributes used in the MCRMP atoll maps: one row per Level 5 code with its Level 1 to 4 codes and classes, depth class, the REEF and LAND flags, and the ReefBase depth/reef class. The geomorphology and statistics collections are decoded with this table. See [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/classification/AGENTS.md).",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://dataverse.ird.fr/dataverse/Atolls",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    }
+  ],
+  "updated": "2026-12-14T16:38:20Z",
+  "title": "MCRMP atoll classification codes",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          37.400874,
+          -29.983579655961048,
+          -33.658277,
+          28.46090609721506
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "providers": [
+    {
+      "name": "IRD, UMR ENTROPIE (Serge Andréfouët)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://dataverse.ird.fr/dataverse/MCRMP"
+    },
+    {
+      "name": "Numbers & Strings",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/numbersandstrings"
+    }
+  ],
+  "assets": {
+    "mcrmp-classification-codes": {
+      "href": "https://data.source.coop/numbersandstrings/mcrmp-atolls/classification/mcrmp-classification-codes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "file:size": 11153,
+      "file:checksum": "122036733905d0125a51f9b0ad5fe47813a54d08e968ac2631c843f65b3f7ac5e688",
+      "title": "MCRMP atoll classification codes (Parquet)",
+      "description": "One row per Level 5 code with its Level 1-4 codes and classes and attributes, from Millennium-Codes-Reefbase-2023-Atoll-Codes.xlsx."
+    }
+  },
+  "table:columns": [
+    {
+      "name": "l5_code",
+      "type": "int32",
+      "description": "Level 5 class code (L5_CODE). Unique."
+    },
+    {
+      "name": "source",
+      "type": "large_string",
+      "description": "Source column of the code table; the publisher does not define it further."
+    },
+    {
+      "name": "year",
+      "type": "int32",
+      "description": "Year column of the code table; the publisher does not define it further."
+    },
+    {
+      "name": "l1_code",
+      "type": "int32",
+      "description": "Level 1 code (L1_CODE_N)."
+    },
+    {
+      "name": "l1_class",
+      "type": "large_string",
+      "description": "Level 1 class: oceanic or continental (L1_ATTRIB_N)."
+    },
+    {
+      "name": "l2_code",
+      "type": "int32",
+      "description": "Level 2 code (L2_CODE_N)."
+    },
+    {
+      "name": "l2_class",
+      "type": "large_string",
+      "description": "Level 2 class, the reef complex type (L2_ATTRIB_N)."
+    },
+    {
+      "name": "l3_code",
+      "type": "int32",
+      "description": "Level 3 code (L3_CODE_N)."
+    },
+    {
+      "name": "l3_class",
+      "type": "large_string",
+      "description": "Level 3 class, the atoll part (L3_ATTRIB_N)."
+    },
+    {
+      "name": "l4_code",
+      "type": "int32",
+      "description": "Level 4 code (L4_CODE_N). Not unique: several Level 5 codes share one."
+    },
+    {
+      "name": "l4_class",
+      "type": "large_string",
+      "description": "Level 4 class, the geomorphological unit (L4_ATTRIB_N)."
+    },
+    {
+      "name": "reef",
+      "type": "bool",
+      "description": "True for sedimentary or hard-bottom reef areas (REEF)."
+    },
+    {
+      "name": "depth_code",
+      "type": "int32",
+      "description": "Depth code (DEPTH_CODE)."
+    },
+    {
+      "name": "depth_class",
+      "type": "large_string",
+      "description": "Depth class: shallow, variable, deep or land (DEPTH_ATTRIB)."
+    },
+    {
+      "name": "land",
+      "type": "bool",
+      "description": "True for terrestrial area (LAND)."
+    },
+    {
+      "name": "rb_depth_code",
+      "type": "int32",
+      "description": "ReefBase depth and reef code (RB_DEPTH_CODE)."
+    },
+    {
+      "name": "rb_depth_class",
+      "type": "large_string",
+      "description": "ReefBase class combining depth and reef/non-reef (RB_DEPTH_ATTRIB)."
+    }
+  ],
+  "table:row_count": 73,
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ]
+}

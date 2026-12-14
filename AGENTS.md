@@ -1,39 +1,47 @@
-<!-- ops-sync:begin — synced from portolan-sdi/portolan-ops. Edit there, not here. -->
-# Portolan agent norms
-
-All agents MUST read this document before starting work, with no exceptions, ever. (Claude Code does not read `AGENTS.md` but imports this file via a one-line `CLAUDE.md`.) Most of this content is synced downstream from `portolan-ops`. Put repo-specific instructions in `AGENTS.md`, never in `CLAUDE.md`, which the sync overwrites.
-
-## Ground rules
-
-Before you start work, read [norms/repos.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/repos.md). Also read each norm the task touches: [norms/ci.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/ci.md) for a workflow or CI change, [norms/prose.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/prose.md) for prose you publish, and [norms/docs.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/docs.md) for docs. The [policies](https://github.com/portolan-sdi/portolan-ops/blob/main/policies/) cover contribution, conduct, AI use, and security. Read the policy a task touches. Report a vulnerability as [SECURITY.md](https://github.com/portolan-sdi/portolan-ops/blob/main/policies/SECURITY.md) says.
-
-The [portolan-spec](https://github.com/portolan-sdi/portolan-spec) repo is the absolute ground truth for the Portolan spec. All other tools are downstream of it.
-
-Before documenting any command, flag, or API, verify that it exists.
-
-Use conventional commits always.
-
-All tickets and PRs MUST follow the [templates](https://github.com/portolan-sdi/portolan-ops/blob/main/templates/).
-
-GitHub applies issue forms only in the web UI. With `gh issue create`, write each form field as a `### <field label>` heading, in the form's order. Include each field the selected form requires. When the form has a Priority field, give one of `P0` to `P3` from the [priority rubric](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/repos.md#priority). Pass the form's type label with `--label`, and pass the body with `--body-file`. The writing hook denies a body that skips its form.
-
-To publish a pull request or issue body, write it to a file at an absolute path in its own command. Check it with `python3 .claude/hooks/writing_check.py --kind pr --stdin < /absolute/path/body.md` (use `--kind issue` for an issue), and fix every finding. Then pass that literal path: `gh pr create --body-file /absolute/path/body.md`. The hook cannot read a heredoc, `$(...)`, or a shell variable, and Codex runs no hook, so run the check yourself.
-
-## Org-wide facts
-
-The canonical homepage is <https://www.portolan-sdi.org/>. Canonical URLs live in [copy/urls.md](https://github.com/portolan-sdi/portolan-ops/blob/main/copy/urls.md). Do not hardcode variants.
-
-Community discussion happens in the [Portolan Google Group](https://groups.google.com/g/portolan) and the [Portolan channel](https://cloudnativegeo.slack.com/archives/C0A1JBH9529) in Cloud-Native Geo Slack. Planning happens in [org-level GitHub projects](https://github.com/orgs/portolan-sdi/projects/1).
-
-Files between `ops-sync` markers are synced from [portolan-ops](https://github.com/portolan-sdi/portolan-ops). They are overwritten on every sync run. To change one, edit it in portolan-ops.
-
-One canonical home per fact. If a value like a color, URL, or policy line exists in portolan-ops, link to it rather than copying it.
-<!-- ops-sync:end -->
+# Agent guide: mcrmp-atolls-catalog
 
 ## This Repository
 
-A template for a git-backed Portolan catalog. Repositories created from it
-inherit everything here, so a mistake in this file propagates.
+The git-backed Portolan catalog for the Source Cooperative product
+[numbersandstrings/mcrmp-atolls](https://source.coop/numbersandstrings/mcrmp-atolls):
+a mirror of the IRD Millennium Coral Reef Mapping Project atoll census from
+[DataSuds](https://dataverse.ird.fr/dataverse/Atolls). Created from
+portolan-sdi/portolan-catalog-template.
+
+### Build pipeline
+
+Edit the inputs, never the generated output:
+
+| Step | Command | Reads | Writes |
+|---|---|---|---|
+| 1 | `uv run tools/fetch_sources.py` | DataSuds API | `sources/` (ignored) |
+| 2 | `uv run tools/build_data.py` | `sources/` | `staging/` data (ignored) |
+| 3 | `python3 tools/build_styles.py` | palettes in the script | `catalog/*/styles/*.json` |
+| 4 | `uv run tools/build_stac.py` | `staging/`, `metadata/*.yaml`, styles, `catalog/**/AGENTS.md` | `catalog/**/{catalog,collection}.json`, `README.md`, thumbnails |
+
+Generated, do not hand-edit: every `catalog.json`, `collection.json` and
+`README.md` under `catalog/`, and the style JSON. Hand-written: `metadata/*.yaml`
+and every `catalog/**/AGENTS.md`.
+
+### How the catalog publishes
+
+Publish on merge. `.github/workflows/publish.yml` runs `tools/publish.py
+--confirm` on each push to `main` that changes `catalog/**`, with credentials
+from a GitHub OIDC exchange at the Source Cooperative data proxy (environment
+`source-coop`, variable `SOURCE_SA_ID`). Data files are not in git; upload
+them after a rebuild with `tools/upload_data.py --confirm`, using
+`AWS_ENDPOINT_URL_S3=https://data.source.coop` and credentials from
+`source-coop creds --format env`. This catalog uses `tools/publish.py`, never
+`portolan push`.
+
+### Checks beyond tests/run_all.py
+
+- `uv run tests/check_doc_queries.py` runs every SQL block in
+  `catalog/**/AGENTS.md` against the published files (`--local` reads
+  `staging/`). Fix the doc or the data when one fails; never delete the query
+  to make it pass.
+- `python3 tools/check_sync.py` fails when the bucket's metadata differs from
+  `catalog/`.
 
 ### The publish boundary
 

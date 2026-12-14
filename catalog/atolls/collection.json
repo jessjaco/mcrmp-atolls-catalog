@@ -1,0 +1,232 @@
+{
+  "type": "Collection",
+  "id": "atolls",
+  "stac_version": "1.1.0",
+  "description": "One point per atoll in the MCRMP census of 598 atolls, at the barycenter the publisher gives in Lat-Long_atolls-598.csv. Each point carries the atoll name and country from that file, the region and archipelago from the publisher's statistics workbook, and totals computed from the geomorphology polygons. `atoll_id` is the join key to the geomorphology and statistics collections. See [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/atolls/AGENTS.md) for column meanings and queries.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://dataverse.ird.fr/dataverse/Atolls",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/numbersandstrings/mcrmp-atolls/atolls/mcrmp-atolls.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "atolls"
+      ]
+    }
+  ],
+  "stac_extensions": [
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "updated": "2026-12-14T16:38:20Z",
+  "geoparquet:geometry_type": [
+    "Point"
+  ],
+  "geoparquet:feature_count": 598,
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 10,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    106.699219,
+    -5.79087,
+    10
+  ],
+  "pmtiles:layers": [
+    "atolls"
+  ],
+  "table:row_count": 598,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "atoll_id",
+      "type": "large_string",
+      "description": "Unique join key to the geomorphology and statistics collections: lowercase slug of country and atoll name (build)."
+    },
+    {
+      "name": "atoll",
+      "type": "large_string",
+      "description": "Atoll name as spelled in Lat-Long_atolls-598.csv."
+    },
+    {
+      "name": "stats_atoll",
+      "type": "large_string",
+      "description": "Atoll name as spelled in the statistics workbook; null for the unmapped atoll."
+    },
+    {
+      "name": "country",
+      "type": "large_string",
+      "description": "Country or territory as given in Lat-Long_atolls-598.csv (Pays)."
+    },
+    {
+      "name": "region",
+      "type": "large_string",
+      "description": "First grouping column of the statistics workbook's L5 km2 sheet (Country or Region)."
+    },
+    {
+      "name": "archipelago",
+      "type": "large_string",
+      "description": "Second grouping column of the statistics workbook's L5 km2 sheet (Country or Archipelago)."
+    },
+    {
+      "name": "mapped",
+      "type": "bool",
+      "description": "False only for Gilbert Reef 2 (New Caledonia), which has no shapefile upstream (build)."
+    },
+    {
+      "name": "mapped_area_km2",
+      "type": "double",
+      "description": "Sum of area_km2 over the atoll's geomorphology polygons (build)."
+    },
+    {
+      "name": "reef_area_km2",
+      "type": "double",
+      "description": "Sum of area_km2 over the atoll's polygons where reef is true (build)."
+    },
+    {
+      "name": "polygon_count",
+      "type": "int32",
+      "description": "Number of geomorphology polygons mapped for the atoll (build)."
+    },
+    {
+      "name": "source_doi",
+      "type": "large_string",
+      "description": "DOI of the DataSuds dataset holding the atoll's shapefile (build)."
+    },
+    {
+      "name": "source_file",
+      "type": "large_string",
+      "description": "Source zip archive and shapefile member, as zip/member.shp (build)."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Barycenter of the atoll, WGS84 (Lat-Long_atolls-598.csv)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Bounding box of the geometry (GeoParquet 1.1 covering column)."
+    }
+  ],
+  "title": "Atoll locations",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          37.400874,
+          -29.983579655961048,
+          -33.658277,
+          28.46090609721506
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "providers": [
+    {
+      "name": "IRD, UMR ENTROPIE (Serge Andréfouët)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://dataverse.ird.fr/dataverse/MCRMP"
+    },
+    {
+      "name": "Numbers & Strings",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/numbersandstrings"
+    }
+  ],
+  "assets": {
+    "mcrmp-atolls": {
+      "href": "https://data.source.coop/numbersandstrings/mcrmp-atolls/atolls/mcrmp-atolls.parquet",
+      "type": "application/vnd.apache.parquet",
+      "file:size": 79779,
+      "file:checksum": "122004689d6304b33a6d8d6ed5fdd1fd1d8aa3cfbf9fdd8aff4d8273131a2e144098",
+      "roles": [
+        "data"
+      ],
+      "title": "Atoll locations (GeoParquet)",
+      "description": "One point per atoll, 598 rows, at the publisher's barycenter, EPSG:4326."
+    },
+    "mcrmp-atolls-tiles": {
+      "href": "https://data.source.coop/numbersandstrings/mcrmp-atolls/atolls/mcrmp-atolls.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "file:size": 626484,
+      "file:checksum": "12203aeb35b34eb97625828766189872e39a31883a1c6cc07412030a869a2e41692e",
+      "roles": [
+        "visual"
+      ],
+      "title": "Atoll locations map tiles (PMTiles)",
+      "description": "Vector tiles, zoom 0-10, layer `atolls`."
+    },
+    "styles/default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Atolls by mapped area",
+      "file:size": 1127,
+      "file:checksum": "12202a98a8b00f9484a80d4836a8c664770efbeb10662a1122b6c8d086d0b0cd1e51",
+      "description": "Atoll points sized by mapped area; the one unmapped atoll is hollow."
+    },
+    "thumbnail": {
+      "href": "./mcrmp-atolls.thumb.jpg",
+      "type": "image/jpeg",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 6086,
+      "file:checksum": "1220a183e5a107007cfe34d82aa3aeff758b79d8d05ed1421a15f5d0a53d8d51d255",
+      "title": "Thumbnail",
+      "description": "Preview of the default style."
+    }
+  }
+}

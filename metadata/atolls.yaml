@@ -1,0 +1,49 @@
+title: "Atoll locations"
+
+description: >-
+  One point per atoll in the MCRMP census of 598 atolls, at the barycenter
+  the publisher gives in Lat-Long_atolls-598.csv. Each point carries the
+  atoll name and country from that file, the region and archipelago from the
+  publisher's statistics workbook, and totals computed from the geomorphology
+  polygons. `atoll_id` is the join key to the geomorphology and statistics
+  collections. See [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/atolls/AGENTS.md) for column meanings and queries.
+
+keywords:
+  - "Atolls"
+  - "Coral reefs"
+  - "Gazetteer"
+
+processing_notes: >-
+  Points from Lat-Long_atolls-598.csv (DataSuds 10.23708/OKTEFB, WGS84
+  barycenters). `atoll_id` is a lowercase ASCII slug of the CSV's country
+  and atoll name. `region`, `archipelago`, and `stats_atoll` come from
+  Atolls_Statistics-598.xlsx; names there are spelled differently from the
+  CSV, so each statistics row was paired with the atoll whose mapped Level 5
+  areas it reproduces (595 rows match to within 10^-6 km², two Papua New
+  Guinea rows to within 0.22 km²). `mapped_area_km2`, `reef_area_km2`, and
+  `polygon_count` are computed from the geomorphology collection. Built by
+  tools/build_data.py.
+
+known_issues: >-
+  Gilbert Reef 2 (New Caledonia) has no shapefile or statistics row upstream:
+  its `mapped` is false and its region, archipelago, and area columns are
+  null. Names in `atoll` and `stats_atoll` are the publisher's spellings and
+  sometimes disagree (for example Meillish and Mellish Reef).
+
+# Quick Start examples in the README; absolute URLs so they run anywhere
+examples:
+  - engine: duckdb
+    description: "Largest atolls by mapped area (DuckDB)"
+    code: |
+      SELECT atoll, country, round(mapped_area_km2) AS km2
+      FROM read_parquet('https://data.source.coop/numbersandstrings/mcrmp-atolls/atolls/mcrmp-atolls.parquet')
+      WHERE mapped
+      ORDER BY mapped_area_km2 DESC
+      LIMIT 10;
+  - engine: python
+    description: "Load all atoll points (GeoPandas)"
+    code: |
+      import geopandas as gpd
+
+      gdf = gpd.read_parquet("https://data.source.coop/numbersandstrings/mcrmp-atolls/atolls/mcrmp-atolls.parquet")
+      print(gdf.head())

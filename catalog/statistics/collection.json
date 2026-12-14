@@ -1,0 +1,127 @@
+{
+  "type": "Collection",
+  "id": "statistics",
+  "stac_version": "1.1.0",
+  "description": "The publisher's surface area, in km², of every Level 4 and Level 5 class on each of 597 atolls, from Atolls_Statistics-598.xlsx. The two wide sheets are reshaped into one long table with one row per atoll, level, and class. Join to the atolls collection on `atoll_id`, and to the classification codes on `code` (as `l4_code` or `l5_code`, depending on `level`). See [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/statistics/AGENTS.md) for tested queries.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://dataverse.ird.fr/dataverse/Atolls",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    }
+  ],
+  "updated": "2026-12-14T16:38:20Z",
+  "title": "Atoll area statistics",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          37.400874,
+          -29.983579655961048,
+          -33.658277,
+          28.46090609721506
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "providers": [
+    {
+      "name": "IRD, UMR ENTROPIE (Serge Andréfouët)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://dataverse.ird.fr/dataverse/MCRMP"
+    },
+    {
+      "name": "Numbers & Strings",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/numbersandstrings"
+    }
+  ],
+  "assets": {
+    "mcrmp-atolls-statistics": {
+      "href": "https://data.source.coop/numbersandstrings/mcrmp-atolls/statistics/mcrmp-atolls-statistics.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "file:size": 56402,
+      "file:checksum": "1220ec7718d169aa871de91b6d2f09142eb38e560c8e58297e35b5455fae616d0942",
+      "title": "Atoll area statistics (Parquet)",
+      "description": "Publisher's Level 4 and Level 5 class areas per atoll, in long format, from Atolls_Statistics-598.xlsx."
+    }
+  },
+  "table:columns": [
+    {
+      "name": "atoll_id",
+      "type": "large_string",
+      "description": "Join key to the atolls and geomorphology collections (build)."
+    },
+    {
+      "name": "level",
+      "type": "int8",
+      "description": "Classification level of the row: 4 or 5."
+    },
+    {
+      "name": "code",
+      "type": "int32",
+      "description": "Level 4 code when level is 4, Level 5 code when level is 5."
+    },
+    {
+      "name": "class",
+      "type": "large_string",
+      "description": "Level 4 class name; for Level 5 rows, the Level 4 class the code belongs to."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Surface area in km² (publisher's statistics workbook, Unit: km2)."
+    }
+  ],
+  "table:row_count": 8034,
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ]
+}
