@@ -1,6 +1,6 @@
 # Atoll area statistics
 
-The publisher's surface area, in km², of every Level 4 and Level 5 class on each of 597 atolls, from Atolls_Statistics-598.xlsx. The two wide sheets are reshaped into one long table with one row per atoll, level, and class. Join to the atolls collection on `atoll_id`, and to the classification codes on `code` (as `l4_code` or `l5_code`, depending on `level`). See [AGENTS.md](AGENTS.md) for tested queries.
+The publisher's surface area, in km², of every Level 4 and Level 5 class on each of 597 atolls, from Atolls_Statistics-598.xlsx. The two wide sheets are reshaped into one long table with one row per atoll, level, and class. Join to the atolls collection on `atoll_id`, and to the classification codes on `code` (as `l4_code` or `l5_code`, depending on `level`). See [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/statistics/AGENTS.md) for tested queries.
 
 ![Atolls](https://img.shields.io/badge/Atolls-blue) ![Coral reefs](https://img.shields.io/badge/Coral_reefs-blue) ![Statistics](https://img.shields.io/badge/Statistics-blue) ![Surface area](https://img.shields.io/badge/Surface_area-blue)
 

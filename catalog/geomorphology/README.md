@@ -1,6 +1,6 @@
 # Atoll geomorphology polygons
 
-Reef and lagoon polygons for 597 atolls mapped by the Millennium Coral Reef Mapping Project, merged from the six regional DataSuds shapefile datasets into one GeoParquet file in EPSG:4326. Each polygon carries its Level 5 code and the Level 1 to 4 classes, depth class, and reef and land flags from the publisher's code table, plus the publisher's area in km². The `atoll_id` column joins to the atolls and statistics collections. See [AGENTS.md](AGENTS.md) for column meanings, quirks, and tested queries.
+Reef and lagoon polygons for 597 atolls mapped by the Millennium Coral Reef Mapping Project, merged from the six regional DataSuds shapefile datasets into one GeoParquet file in EPSG:4326. Each polygon carries its Level 5 code and the Level 1 to 4 classes, depth class, and reef and land flags from the publisher's code table, plus the publisher's area in km². The `atoll_id` column joins to the atolls and statistics collections. See [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/geomorphology/AGENTS.md) for column meanings, quirks, and tested queries.
 
 ![Coral reefs](https://img.shields.io/badge/Coral_reefs-blue) ![Atolls](https://img.shields.io/badge/Atolls-blue) ![Geomorphology](https://img.shields.io/badge/Geomorphology-blue) ![Lagoon](https://img.shields.io/badge/Lagoon-blue) ![Reef flat](https://img.shields.io/badge/Reef_flat-blue) ![Landsat](https://img.shields.io/badge/Landsat-blue)
 

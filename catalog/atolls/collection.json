@@ -2,7 +2,7 @@
   "type": "Collection",
   "id": "atolls",
   "stac_version": "1.1.0",
-  "description": "One point per atoll in the MCRMP census of 598 atolls, at the barycenter the publisher gives in Lat-Long_atolls-598.csv. Each point carries the atoll name and country from that file, the region and archipelago from the publisher's statistics workbook, and totals computed from the geomorphology polygons. `atoll_id` is the join key to the geomorphology and statistics collections. See [AGENTS.md](AGENTS.md) for column meanings and queries.",
+  "description": "One point per atoll in the MCRMP census of 598 atolls, at the barycenter the publisher gives in Lat-Long_atolls-598.csv. Each point carries the atoll name and country from that file, the region and archipelago from the publisher's statistics workbook, and totals computed from the geomorphology polygons. `atoll_id` is the join key to the geomorphology and statistics collections. See [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/atolls/AGENTS.md) for column meanings and queries.",
   "links": [
     {
       "rel": "root",
@@ -53,7 +53,7 @@
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-12-14T16:36:08Z",
+  "updated": "2026-12-14T16:38:20Z",
   "geoparquet:geometry_type": [
     "Point"
   ],

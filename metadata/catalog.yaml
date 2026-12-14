@@ -9,7 +9,7 @@ description: >-
   with a five-level hierarchical classification. This catalog carries the
   reef polygons of 597 atolls as one GeoParquet file with map tiles, a point
   per atoll, the publisher's per-atoll area statistics, and the code table
-  that defines each class. Start with the [AGENTS.md](AGENTS.md) guide for
+  that defines each class. Start with the [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/AGENTS.md) guide for
   join keys and tested queries, or open a collection in the data browser.
 
 processing_notes: >-

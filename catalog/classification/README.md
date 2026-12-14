@@ -1,6 +1,6 @@
 # MCRMP atoll classification codes
 
-The publisher's definition of the Level 1 to Level 5 attributes used in the MCRMP atoll maps: one row per Level 5 code with its Level 1 to 4 codes and classes, depth class, the REEF and LAND flags, and the ReefBase depth/reef class. The geomorphology and statistics collections are decoded with this table. See [AGENTS.md](AGENTS.md).
+The publisher's definition of the Level 1 to Level 5 attributes used in the MCRMP atoll maps: one row per Level 5 code with its Level 1 to 4 codes and classes, depth class, the REEF and LAND flags, and the ReefBase depth/reef class. The geomorphology and statistics collections are decoded with this table. See [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/classification/AGENTS.md).
 
 ![Coral reefs](https://img.shields.io/badge/Coral_reefs-blue) ![Classification](https://img.shields.io/badge/Classification-blue) ![Code list](https://img.shields.io/badge/Code_list-blue)
 

@@ -1,6 +1,6 @@
 # Atoll locations
 
-One point per atoll in the MCRMP census of 598 atolls, at the barycenter the publisher gives in Lat-Long_atolls-598.csv. Each point carries the atoll name and country from that file, the region and archipelago from the publisher's statistics workbook, and totals computed from the geomorphology polygons. `atoll_id` is the join key to the geomorphology and statistics collections. See [AGENTS.md](AGENTS.md) for column meanings and queries.
+One point per atoll in the MCRMP census of 598 atolls, at the barycenter the publisher gives in Lat-Long_atolls-598.csv. Each point carries the atoll name and country from that file, the region and archipelago from the publisher's statistics workbook, and totals computed from the geomorphology polygons. `atoll_id` is the join key to the geomorphology and statistics collections. See [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/atolls/AGENTS.md) for column meanings and queries.
 
 ![Atolls](https://img.shields.io/badge/Atolls-blue) ![Coral reefs](https://img.shields.io/badge/Coral_reefs-blue) ![Gazetteer](https://img.shields.io/badge/Gazetteer-blue)
 

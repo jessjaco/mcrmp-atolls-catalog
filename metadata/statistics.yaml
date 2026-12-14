@@ -6,7 +6,7 @@ description: >-
   reshaped into one long table with one row per atoll, level, and class. Join
   to the atolls collection on `atoll_id`, and to the classification codes on
   `code` (as `l4_code` or `l5_code`, depending on `level`). See
-  [AGENTS.md](AGENTS.md) for tested queries.
+  [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/statistics/AGENTS.md) for tested queries.
 
 keywords:
   - "Atolls"

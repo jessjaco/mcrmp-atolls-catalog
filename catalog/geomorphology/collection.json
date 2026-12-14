@@ -2,7 +2,7 @@
   "type": "Collection",
   "id": "geomorphology",
   "stac_version": "1.1.0",
-  "description": "Reef and lagoon polygons for 597 atolls mapped by the Millennium Coral Reef Mapping Project, merged from the six regional DataSuds shapefile datasets into one GeoParquet file in EPSG:4326. Each polygon carries its Level 5 code and the Level 1 to 4 classes, depth class, and reef and land flags from the publisher's code table, plus the publisher's area in km². The `atoll_id` column joins to the atolls and statistics collections. See [AGENTS.md](AGENTS.md) for column meanings, quirks, and tested queries.",
+  "description": "Reef and lagoon polygons for 597 atolls mapped by the Millennium Coral Reef Mapping Project, merged from the six regional DataSuds shapefile datasets into one GeoParquet file in EPSG:4326. Each polygon carries its Level 5 code and the Level 1 to 4 classes, depth class, and reef and land flags from the publisher's code table, plus the publisher's area in km². The `atoll_id` column joins to the atolls and statistics collections. See [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/geomorphology/AGENTS.md) for column meanings, quirks, and tested queries.",
   "links": [
     {
       "rel": "root",
@@ -53,7 +53,7 @@
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-12-14T16:36:08Z",
+  "updated": "2026-12-14T16:38:20Z",
   "geoparquet:geometry_type": [
     "MultiPolygon"
   ],

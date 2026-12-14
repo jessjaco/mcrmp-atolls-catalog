@@ -7,7 +7,7 @@ description: >-
   code and the Level 1 to 4 classes, depth class, and reef and land flags
   from the publisher's code table, plus the publisher's area in km². The
   `atoll_id` column joins to the atolls and statistics collections. See
-  [AGENTS.md](AGENTS.md) for column meanings, quirks, and tested queries.
+  [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/geomorphology/AGENTS.md) for column meanings, quirks, and tested queries.
 
 keywords:
   - "Coral reefs"

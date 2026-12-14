@@ -2,7 +2,7 @@
   "type": "Collection",
   "id": "statistics",
   "stac_version": "1.1.0",
-  "description": "The publisher's surface area, in km², of every Level 4 and Level 5 class on each of 597 atolls, from Atolls_Statistics-598.xlsx. The two wide sheets are reshaped into one long table with one row per atoll, level, and class. Join to the atolls collection on `atoll_id`, and to the classification codes on `code` (as `l4_code` or `l5_code`, depending on `level`). See [AGENTS.md](AGENTS.md) for tested queries.",
+  "description": "The publisher's surface area, in km², of every Level 4 and Level 5 class on each of 597 atolls, from Atolls_Statistics-598.xlsx. The two wide sheets are reshaped into one long table with one row per atoll, level, and class. Join to the atolls collection on `atoll_id`, and to the classification codes on `code` (as `l4_code` or `l5_code`, depending on `level`). See [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/statistics/AGENTS.md) for tested queries.",
   "links": [
     {
       "rel": "root",
@@ -38,7 +38,7 @@
       "title": "Human-readable documentation"
     }
   ],
-  "updated": "2026-12-14T16:36:08Z",
+  "updated": "2026-12-14T16:38:20Z",
   "title": "Atoll area statistics",
   "extent": {
     "spatial": {
