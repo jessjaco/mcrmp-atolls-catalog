@@ -26,7 +26,7 @@ The publisher's surface area, in km², of every Level 4 and Level 5 class on eac
 
 **Spatial Extent**
 
-- West: -179.8876, South: -29.9836, East: 179.8754, North: 28.4609
+- West: -180.0000, South: -29.9836, East: 180.0000, North: 28.4609
 
 ## Source
 

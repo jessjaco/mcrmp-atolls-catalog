@@ -6,7 +6,7 @@ One point per atoll in the MCRMP census of 598 atolls, at the barycenter the pub
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-179.6767, -29.93748, 179.83931, 28.41068]
+- **Bounding Box**: [37.400874, -29.983579655961048, -33.658277, 28.46090609721506]
 
 ## Temporal Coverage
 

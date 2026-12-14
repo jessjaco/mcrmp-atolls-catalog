@@ -53,7 +53,7 @@
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-12-14T16:33:54Z",
+  "updated": "2026-12-14T16:36:08Z",
   "geoparquet:geometry_type": [
     "MultiPolygon"
   ],
@@ -208,10 +208,10 @@
     "spatial": {
       "bbox": [
         [
-          -179.8876019,
-          -29.98358,
-          179.875382,
-          28.460906
+          37.400874,
+          -29.983579655961048,
+          -33.658277,
+          28.46090609721506
         ]
       ]
     },

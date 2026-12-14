@@ -38,16 +38,16 @@
       "title": "Human-readable documentation"
     }
   ],
-  "updated": "2026-12-14T16:33:54Z",
+  "updated": "2026-12-14T16:36:08Z",
   "title": "Atoll area statistics",
   "extent": {
     "spatial": {
       "bbox": [
         [
-          -179.8876019,
-          -29.98358,
-          179.875382,
-          28.460906
+          37.400874,
+          -29.983579655961048,
+          -33.658277,
+          28.46090609721506
         ]
       ]
     },

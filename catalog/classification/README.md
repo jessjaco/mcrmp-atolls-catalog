@@ -6,7 +6,7 @@ The publisher's definition of the Level 1 to Level 5 attributes used in the MCRM
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-179.8876019, -29.98358, 179.875382, 28.460906]
+- **Bounding Box**: [37.400874, -29.983579655961048, -33.658277, 28.46090609721506]
 
 ## Temporal Coverage
 

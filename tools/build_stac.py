@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["pyyaml"]
+# dependencies = ["pyarrow", "pyyaml"]
 # ///
 """Generate the published STAC metadata in catalog/ with the Portolan CLI.
 
@@ -28,6 +28,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import pyarrow.compute as pc
+import pyarrow.parquet as pq
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -115,11 +117,14 @@ def write_portolan_config() -> None:
 
 
 def enrich_collections() -> None:
-    """Merge asset titles/descriptions and column descriptions from metadata/stac.yaml."""
+    """Merge metadata/stac.yaml into each collection and set an antimeridian-aware bbox."""
     enrichment = yaml.safe_load((METADATA / "stac.yaml").read_text())
+    bbox = antimeridian_bbox(STAGING / "geomorphology" / "mcrmp-atolls-geomorphology.parquet")
+    print(f"collection bbox (crosses the antimeridian when west > east): {bbox}")
     for collection in COLLECTIONS:
         path = WORKSPACE / collection / "collection.json"
         stac = json.loads(path.read_text())
+        stac["extent"]["spatial"]["bbox"] = [bbox]
         extra = enrichment[collection]
         for key, fields in extra["assets"].items():
             stac["assets"][key].update(fields)
@@ -128,6 +133,37 @@ def enrich_collections() -> None:
                 raise ValueError(f"{collection}: column {column['name']} has no description in metadata/stac.yaml")
             column["description"] = extra["columns"][column["name"]]
         write_json(path, stac)
+
+
+def antimeridian_bbox(geoparquet: Path) -> list[float]:
+    """Tightest bbox around all atolls, crossing 180° when that is narrower.
+
+    Atolls span nearly every longitude, so a plain bbox is [-180, 180] and
+    clients center it on Africa. STAC allows west > east for a box that
+    crosses the antimeridian; this cuts the box at the widest longitude gap
+    between atolls instead of at 180°.
+    """
+    table = pq.read_table(geoparquet, columns=["bbox"])
+    xmin = pc.struct_field(table.column("bbox"), "xmin").to_pylist()
+    xmax = pc.struct_field(table.column("bbox"), "xmax").to_pylist()
+    ymin = min(pc.struct_field(table.column("bbox"), "ymin").to_pylist())
+    ymax = max(pc.struct_field(table.column("bbox"), "ymax").to_pylist())
+    gap_west, gap_east = widest_longitude_gap(sorted(zip(xmin, xmax)))
+    plain_gap = (min(xmin) + 180) + (180 - max(xmax))
+    if gap_east - gap_west <= plain_gap:
+        return [min(xmin), ymin, max(xmax), ymax]
+    return [round(gap_east, 6), ymin, round(gap_west, 6), ymax]
+
+
+def widest_longitude_gap(intervals: list[tuple[float, float]]) -> tuple[float, float]:
+    """(west edge, east edge) of the widest empty longitude band between sorted intervals."""
+    best = (0.0, 0.0)
+    reach = intervals[0][1]
+    for west, east in intervals[1:]:
+        if west - reach > best[1] - best[0]:
+            best = (reach, west)
+        reach = max(reach, east)
+    return best
 
 
 # --- Outputs --------------------------------------------------------------
