@@ -21,3 +21,19 @@ processing_notes: >-
 
 known_issues: >-
   Code 1000 is defined here but used by no polygon in this release.
+
+# Quick Start examples in the README; absolute URLs so they run anywhere
+examples:
+  - engine: duckdb
+    description: "The Level 3 and Level 4 hierarchy (DuckDB)"
+    code: |
+      SELECT DISTINCT l3_class, l4_code, l4_class
+      FROM read_parquet('https://data.source.coop/numbersandstrings/mcrmp-atolls/classification/mcrmp-classification-codes.parquet')
+      ORDER BY l3_class, l4_code;
+  - engine: python
+    description: "Load the table (pandas)"
+    code: |
+      import pandas as pd
+
+      df = pd.read_parquet("https://data.source.coop/numbersandstrings/mcrmp-atolls/classification/mcrmp-classification-codes.parquet")
+      print(df.head())

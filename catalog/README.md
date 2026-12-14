@@ -6,19 +6,19 @@ A cloud-native mirror of the [Millennium Coral Reef Mapping Project](https://dat
 
 ## Collections
 
-### [Atoll locations](mcrmp-atolls/atolls/)
+### [Atoll locations](./atolls/)
 
 One point per atoll in the MCRMP census of 598 atolls, at the barycenter the publisher gives in Lat-Long_atolls-598.csv. Each point carries the atoll name and country from that file, the region and...
 
-### [MCRMP atoll classification codes](mcrmp-atolls/classification/)
+### [MCRMP atoll classification codes](./classification/)
 
 The publisher's definition of the Level 1 to Level 5 attributes used in the MCRMP atoll maps: one row per Level 5 code with its Level 1 to 4 codes and classes, depth class, the REEF and LAND flags,...
 
-### [Atoll geomorphology polygons](mcrmp-atolls/geomorphology/)
+### [Atoll geomorphology polygons](./geomorphology/)
 
 Reef and lagoon polygons for 597 atolls mapped by the Millennium Coral Reef Mapping Project, merged from the six regional DataSuds shapefile datasets into one GeoParquet file in EPSG:4326. Each pol...
 
-### [Atoll area statistics](mcrmp-atolls/statistics/)
+### [Atoll area statistics](./statistics/)
 
 The publisher's surface area, in km², of every Level 4 and Level 5 class on each of 597 atolls, from Atolls_Statistics-598.xlsx. The two wide sheets are reshaped into one long table with one row pe...
 
@@ -34,11 +34,11 @@ The publisher's surface area, in km², of every Level 4 and Level 5 class on eac
 
 ## Processing Notes
 
-Downloaded from the seven DataSuds datasets in the [Atolls of the World](https://dataverse.ird.fr/dataverse/Atolls) collection (DOIs 10.23708/ANJCRV, JXNMFY, LHTEVZ, OCEC0S, 6ZNSA3, OS20O0, OKTEFB) and converted with the scripts in the [source repository](https://github.com/jessjaco/mcrmp-atolls-catalog). See each collection for its own steps.
+Downloaded from the seven DataSuds datasets in the [Atolls of the World](https://dataverse.ird.fr/dataverse/Atolls) collection (DOIs 10.23708/ANJCRV, JXNMFY, LHTEVZ, OCEC0S, 6ZNSA3, OS20O0, OKTEFB) and converted with the scripts in the [source repository](https://github.com/jessjaco/mcrmp-atolls-catalog). See each collection for its own steps. The publisher gives deposit dates (2023) but not the acquisition dates of the Landsat images, so the collections carry no temporal extent.
 
 ## Citation
 
-Andréfouët, S., Paul, M. 2023. Atolls of the world: A reappraisal from an optical remote sensing and global mapping perspective. Marine Pollution Bulletin 194, 115400. https://doi.org/10.1016/j.marpolbul.2023.115400
+Andréfouët, S., Paul, M. 2023. Atolls of the world: A reappraisal from an optical remote sensing and global mapping perspective. Marine Pollution Bulletin 194, 115400.
 
 **DOI**: [10.1016/j.marpolbul.2023.115400](https://doi.org/10.1016/j.marpolbul.2023.115400)
 

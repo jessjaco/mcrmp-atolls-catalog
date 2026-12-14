@@ -43,10 +43,22 @@ One point per atoll in the MCRMP census of 598 atolls, at the barycenter the pub
 
 ## Quick Start
 
+Largest atolls by mapped area (DuckDB)
+
+```sql
+SELECT atoll, country, round(mapped_area_km2) AS km2
+FROM read_parquet('https://data.source.coop/numbersandstrings/mcrmp-atolls/atolls/mcrmp-atolls.parquet')
+WHERE mapped
+ORDER BY mapped_area_km2 DESC
+LIMIT 10;
+```
+
+Load all atoll points (GeoPandas)
+
 ```python
 import geopandas as gpd
 
-gdf = gpd.read_parquet("./mcrmp-atolls.parquet")
+gdf = gpd.read_parquet("https://data.source.coop/numbersandstrings/mcrmp-atolls/atolls/mcrmp-atolls.parquet")
 print(gdf.head())
 ```
 
@@ -65,7 +77,7 @@ Points from Lat-Long_atolls-598.csv (DataSuds 10.23708/OKTEFB, WGS84 barycenters
 
 ## Citation
 
-Andréfouët, S., Paul, M. 2023. Atolls of the world: A reappraisal from an optical remote sensing and global mapping perspective. Marine Pollution Bulletin 194, 115400. https://doi.org/10.1016/j.marpolbul.2023.115400
+Andréfouët, S., Paul, M. 2023. Atolls of the world: A reappraisal from an optical remote sensing and global mapping perspective. Marine Pollution Bulletin 194, 115400.
 
 **DOI**: [10.1016/j.marpolbul.2023.115400](https://doi.org/10.1016/j.marpolbul.2023.115400)
 

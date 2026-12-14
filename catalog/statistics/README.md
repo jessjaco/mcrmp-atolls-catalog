@@ -31,11 +31,23 @@ The publisher's surface area, in km², of every Level 4 and Level 5 class on eac
 
 ## Quick Start
 
-```python
-import geopandas as gpd
+Total area per Level 4 class (DuckDB)
 
-gdf = gpd.read_parquet("./mcrmp-atolls-statistics.parquet")
-print(gdf.head())
+```sql
+SELECT class, round(sum(area_km2)) AS km2
+FROM read_parquet('https://data.source.coop/numbersandstrings/mcrmp-atolls/statistics/mcrmp-atolls-statistics.parquet')
+WHERE level = 4
+GROUP BY class
+ORDER BY km2 DESC;
+```
+
+Load the table (pandas)
+
+```python
+import pandas as pd
+
+df = pd.read_parquet("https://data.source.coop/numbersandstrings/mcrmp-atolls/statistics/mcrmp-atolls-statistics.parquet")
+print(df.head())
 ```
 
 ## STAC Metadata
@@ -53,7 +65,7 @@ Source: Atolls_Statistics-598.xlsx (DataSuds 10.23708/OKTEFB), sheets "L5 km2" (
 
 ## Citation
 
-Andréfouët, S., Paul, M. 2023. Atolls of the world: A reappraisal from an optical remote sensing and global mapping perspective. Marine Pollution Bulletin 194, 115400. https://doi.org/10.1016/j.marpolbul.2023.115400
+Andréfouët, S., Paul, M. 2023. Atolls of the world: A reappraisal from an optical remote sensing and global mapping perspective. Marine Pollution Bulletin 194, 115400.
 
 **DOI**: [10.1016/j.marpolbul.2023.115400](https://doi.org/10.1016/j.marpolbul.2023.115400)
 

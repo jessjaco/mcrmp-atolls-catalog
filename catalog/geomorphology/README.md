@@ -57,11 +57,25 @@ Reef and lagoon polygons for 597 atolls mapped by the Millennium Coral Reef Mapp
 
 ## Quick Start
 
+Level 3 classes by area (DuckDB)
+
+```sql
+SELECT l3_class, round(sum(area_km2)) AS km2
+FROM read_parquet('https://data.source.coop/numbersandstrings/mcrmp-atolls/geomorphology/mcrmp-atolls-geomorphology.parquet')
+GROUP BY l3_class
+ORDER BY km2 DESC;
+```
+
+Load one atoll's polygons (GeoPandas)
+
 ```python
 import geopandas as gpd
 
-gdf = gpd.read_parquet("./mcrmp-atolls-geomorphology.parquet")
-print(gdf.head())
+gdf = gpd.read_parquet(
+    "https://data.source.coop/numbersandstrings/mcrmp-atolls/geomorphology/mcrmp-atolls-geomorphology.parquet",
+    filters=[("atoll_id", "==", "tuamotu-rangiroa")],
+)
+print(gdf.loc[:, ["l4_class", "area_km2"]].head())
 ```
 
 ## STAC Metadata
@@ -79,7 +93,7 @@ Source: 597 zipped shapefiles from DataSuds datasets 10.23708/ANJCRV (Asia), JXN
 
 ## Citation
 
-Andréfouët, S., Paul, M. 2023. Atolls of the world: A reappraisal from an optical remote sensing and global mapping perspective. Marine Pollution Bulletin 194, 115400. https://doi.org/10.1016/j.marpolbul.2023.115400
+Andréfouët, S., Paul, M. 2023. Atolls of the world: A reappraisal from an optical remote sensing and global mapping perspective. Marine Pollution Bulletin 194, 115400.
 
 **DOI**: [10.1016/j.marpolbul.2023.115400](https://doi.org/10.1016/j.marpolbul.2023.115400)
 

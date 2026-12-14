@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -135,7 +136,7 @@ def copy_outputs(public_base: str) -> None:
     """Copy generated metadata into catalog/, rewriting data hrefs to absolute URLs."""
     root_catalog = json.loads((WORKSPACE / "catalog.json").read_text())
     write_json(CATALOG / "catalog.json", finish_root(root_catalog, public_base))
-    shutil.copy2(WORKSPACE / "README.md", CATALOG / "README.md")
+    write_root_readme(WORKSPACE / "README.md", CATALOG / "README.md", root_catalog["id"])
     copy_agents_stub(WORKSPACE, CATALOG)
 
     for collection in COLLECTIONS:
@@ -143,10 +144,37 @@ def copy_outputs(public_base: str) -> None:
         target.mkdir(exist_ok=True)
         stac = json.loads((source / "collection.json").read_text())
         write_json(target / "collection.json", absolutize_data_hrefs(stac, f"{public_base}/{collection}"))
-        shutil.copy2(source / "README.md", target / "README.md")
+        readme = replace_quick_start((source / "README.md").read_text(), load_level(collection))
+        (target / "README.md").write_text(readme)
         copy_agents_stub(source, target)
         for thumbnail in source.glob("*.thumb.*"):
             shutil.copy2(thumbnail, target / thumbnail.name)
+
+
+def replace_quick_start(readme: str, metadata: dict) -> str:
+    """Swap the README's Quick Start for the examples in metadata/<collection>.yaml.
+
+    portolan-cli 0.10.0 documents an `examples` key in metadata.yaml but its
+    README generator ignores it and writes one snippet with a relative href.
+    """
+    rendered = ["## Quick Start", ""]
+    for example in metadata["examples"]:
+        language = "sql" if example["engine"] == "duckdb" else example["engine"]
+        rendered += [example["description"], "", f"```{language}", example["code"].rstrip(), "```", ""]
+    pattern = re.compile(r"## Quick Start\n.*?(?=\n## )", re.DOTALL)
+    if not pattern.search(readme):
+        raise ValueError("generated README has no Quick Start section to replace")
+    return pattern.sub(lambda _: "\n".join(rendered).rstrip() + "\n", readme)
+
+
+def write_root_readme(source: Path, target: Path, catalog_id: str) -> None:
+    """Copy the root README, fixing collection links.
+
+    portolan-cli 0.10.0 prefixes the root README's collection links with the
+    catalog id (`](mcrmp-atolls/atolls/)`), which resolves to a missing path.
+    """
+    text = source.read_text().replace(f"]({catalog_id}/", "](./")
+    target.write_text(text)
 
 
 def finish_root(stac: dict, public_base: str) -> dict:

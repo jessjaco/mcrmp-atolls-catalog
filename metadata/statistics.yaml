@@ -29,3 +29,21 @@ known_issues: >-
   Caledonia) is absent. For Level 5 rows, `class` is the Level 4 class the
   code belongs to, because Level 5 codes have no names of their own in the
   code table.
+
+# Quick Start examples in the README; absolute URLs so they run anywhere
+examples:
+  - engine: duckdb
+    description: "Total area per Level 4 class (DuckDB)"
+    code: |
+      SELECT class, round(sum(area_km2)) AS km2
+      FROM read_parquet('https://data.source.coop/numbersandstrings/mcrmp-atolls/statistics/mcrmp-atolls-statistics.parquet')
+      WHERE level = 4
+      GROUP BY class
+      ORDER BY km2 DESC;
+  - engine: python
+    description: "Load the table (pandas)"
+    code: |
+      import pandas as pd
+
+      df = pd.read_parquet("https://data.source.coop/numbersandstrings/mcrmp-atolls/statistics/mcrmp-atolls-statistics.parquet")
+      print(df.head())

@@ -18,4 +18,6 @@ processing_notes: >-
   (DOIs 10.23708/ANJCRV, JXNMFY, LHTEVZ, OCEC0S, 6ZNSA3, OS20O0, OKTEFB) and
   converted with the scripts in the
   [source repository](https://github.com/jessjaco/mcrmp-atolls-catalog).
-  See each collection for its own steps.
+  See each collection for its own steps. The publisher gives deposit dates
+  (2023) but not the acquisition dates of the Landsat images, so the
+  collections carry no temporal extent.

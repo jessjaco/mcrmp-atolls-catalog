@@ -44,3 +44,23 @@ known_issues: >-
   antimeridian (Fiji, Tonga) it runs 5-10% above the geodesic area of the
   same polygon, so recompute area from geometry where that matters (see
   AGENTS.md). Polygons follow 30 m Landsat pixel edges.
+
+# Quick Start examples in the README; absolute URLs so they run anywhere
+examples:
+  - engine: duckdb
+    description: "Level 3 classes by area (DuckDB)"
+    code: |
+      SELECT l3_class, round(sum(area_km2)) AS km2
+      FROM read_parquet('https://data.source.coop/numbersandstrings/mcrmp-atolls/geomorphology/mcrmp-atolls-geomorphology.parquet')
+      GROUP BY l3_class
+      ORDER BY km2 DESC;
+  - engine: python
+    description: "Load one atoll's polygons (GeoPandas)"
+    code: |
+      import geopandas as gpd
+
+      gdf = gpd.read_parquet(
+          "https://data.source.coop/numbersandstrings/mcrmp-atolls/geomorphology/mcrmp-atolls-geomorphology.parquet",
+          filters=[("atoll_id", "==", "tuamotu-rangiroa")],
+      )
+      print(gdf.loc[:, ["l4_class", "area_km2"]].head())

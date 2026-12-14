@@ -43,11 +43,21 @@ The publisher's definition of the Level 1 to Level 5 attributes used in the MCRM
 
 ## Quick Start
 
-```python
-import geopandas as gpd
+The Level 3 and Level 4 hierarchy (DuckDB)
 
-gdf = gpd.read_parquet("./mcrmp-classification-codes.parquet")
-print(gdf.head())
+```sql
+SELECT DISTINCT l3_class, l4_code, l4_class
+FROM read_parquet('https://data.source.coop/numbersandstrings/mcrmp-atolls/classification/mcrmp-classification-codes.parquet')
+ORDER BY l3_class, l4_code;
+```
+
+Load the table (pandas)
+
+```python
+import pandas as pd
+
+df = pd.read_parquet("https://data.source.coop/numbersandstrings/mcrmp-atolls/classification/mcrmp-classification-codes.parquet")
+print(df.head())
 ```
 
 ## STAC Metadata
@@ -65,7 +75,7 @@ Source: Millennium-Codes-Reefbase-2023-Atoll-Codes.xlsx (DataSuds 10.23708/OKTEF
 
 ## Citation
 
-Andréfouët, S., Paul, M. 2023. Atolls of the world: A reappraisal from an optical remote sensing and global mapping perspective. Marine Pollution Bulletin 194, 115400. https://doi.org/10.1016/j.marpolbul.2023.115400
+Andréfouët, S., Paul, M. 2023. Atolls of the world: A reappraisal from an optical remote sensing and global mapping perspective. Marine Pollution Bulletin 194, 115400.
 
 **DOI**: [10.1016/j.marpolbul.2023.115400](https://doi.org/10.1016/j.marpolbul.2023.115400)
 
