@@ -172,8 +172,10 @@ def write_root_readme(source: Path, target: Path, catalog_id: str) -> None:
 
     portolan-cli 0.10.0 prefixes the root README's collection links with the
     catalog id (`](mcrmp-atolls/atolls/)`), which resolves to a missing path.
+    Directory links also fail on data.source.coop, which serves no index, so
+    each link points at the collection's README.md.
     """
-    text = source.read_text().replace(f"]({catalog_id}/", "](./")
+    text = re.sub(rf"\]\({re.escape(catalog_id)}/([^/)]+)/\)", r"](./\1/README.md)", source.read_text())
     target.write_text(text)
 
 

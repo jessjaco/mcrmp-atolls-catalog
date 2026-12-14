@@ -6,19 +6,19 @@ A cloud-native mirror of the [Millennium Coral Reef Mapping Project](https://dat
 
 ## Collections
 
-### [Atoll locations](./atolls/)
+### [Atoll locations](./atolls/README.md)
 
 One point per atoll in the MCRMP census of 598 atolls, at the barycenter the publisher gives in Lat-Long_atolls-598.csv. Each point carries the atoll name and country from that file, the region and...
 
-### [MCRMP atoll classification codes](./classification/)
+### [MCRMP atoll classification codes](./classification/README.md)
 
 The publisher's definition of the Level 1 to Level 5 attributes used in the MCRMP atoll maps: one row per Level 5 code with its Level 1 to 4 codes and classes, depth class, the REEF and LAND flags,...
 
-### [Atoll geomorphology polygons](./geomorphology/)
+### [Atoll geomorphology polygons](./geomorphology/README.md)
 
 Reef and lagoon polygons for 597 atolls mapped by the Millennium Coral Reef Mapping Project, merged from the six regional DataSuds shapefile datasets into one GeoParquet file in EPSG:4326. Each pol...
 
-### [Atoll area statistics](./statistics/)
+### [Atoll area statistics](./statistics/README.md)
 
 The publisher's surface area, in km², of every Level 4 and Level 5 class on each of 597 atolls, from Atolls_Statistics-598.xlsx. The two wide sheets are reshaped into one long table with one row pe...
 
