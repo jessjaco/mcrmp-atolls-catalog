@@ -67,7 +67,7 @@ Andréfouët, S. (IRD, UMR ENTROPIE), Millennium Coral Reef Mapping Project
 
 ## Contact
 
-Numbers & Strings <TODO(setup)@example.invalid>
+Numbers & Strings <jesse@numbersandstrings.com>
 
 ## Known Issues
 

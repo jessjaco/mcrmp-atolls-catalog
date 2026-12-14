@@ -53,7 +53,7 @@
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-12-14T16:17:22Z",
+  "updated": "2026-12-14T16:20:54Z",
   "geoparquet:geometry_type": [
     "MultiPolygon"
   ],
