@@ -1,0 +1,60 @@
+# Publish catalog metadata to Source Cooperative on every merge to main.
+#
+# Uploads catalog/ (metadata only) with tools/publish.py. Data files are
+# uploaded separately with tools/upload_data.py. Credentials come from a
+# GitHub OIDC token exchanged at the Source Cooperative data proxy, so the
+# repository stores no keys. The `source-coop` environment holds the
+# SOURCE_SA_ID variable and limits deployments to main.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "catalog/**"
+      - "catalog.publish.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Any job that writes the bucket uses this group, so writes never overlap
+concurrency:
+  group: source-coop-write
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: source-coop
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_ENDPOINT_URL_S3: https://data.source.coop
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+
+      - name: Install boto3
+        run: python -m pip install boto3
+
+      - name: Sign in to Source Cooperative
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.SOURCE_SA_ID }}:role/FullAccess
+          audience: https://data.source.coop
+          sts-endpoint: https://data.source.coop/.sts
+          aws-region: us-west-2
+
+      - name: Check access with a read-only listing
+        run: aws s3api list-objects-v2 --bucket numbersandstrings --prefix mcrmp-atolls/ --max-items 5 --query 'Contents[].Key'
+
+      - name: Publish catalog metadata
+        run: python3 tools/publish.py --confirm

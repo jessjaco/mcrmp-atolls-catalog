@@ -1,0 +1,314 @@
+{
+  "type": "Collection",
+  "id": "geomorphology",
+  "stac_version": "1.1.0",
+  "description": "Reef and lagoon polygons for 597 atolls mapped by the Millennium Coral Reef Mapping Project, merged from the six regional DataSuds shapefile datasets into one GeoParquet file in EPSG:4326. Each polygon carries its Level 5 code and the Level 1 to 4 classes, depth class, and reef and land flags from the publisher's code table, plus the publisher's area in km². The `atoll_id` column joins to the atolls and statistics collections. See [AGENTS.md](AGENTS.md) for column meanings, quirks, and tested queries.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://dataverse.ird.fr/dataverse/Atolls",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/numbersandstrings/mcrmp-atolls/geomorphology/mcrmp-atolls-geomorphology.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "atolls"
+      ]
+    }
+  ],
+  "stac_extensions": [
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "updated": "2026-12-14T16:17:22Z",
+  "geoparquet:geometry_type": [
+    "MultiPolygon"
+  ],
+  "geoparquet:feature_count": 91217,
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 14,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -157.4230959,
+    1.900286,
+    14
+  ],
+  "pmtiles:layers": [
+    "atolls"
+  ],
+  "table:row_count": 91217,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "atoll_id",
+      "type": "large_string",
+      "description": "Join key to the atolls and statistics collections: lowercase slug of country and atoll name (build)."
+    },
+    {
+      "name": "atoll",
+      "type": "large_string",
+      "description": "Atoll name as spelled in Lat-Long_atolls-598.csv."
+    },
+    {
+      "name": "country",
+      "type": "large_string",
+      "description": "Country or territory as given in Lat-Long_atolls-598.csv (Pays)."
+    },
+    {
+      "name": "region",
+      "type": "large_string",
+      "description": "First grouping column of the statistics workbook's L5 km2 sheet (Country or Region)."
+    },
+    {
+      "name": "archipelago",
+      "type": "large_string",
+      "description": "Second grouping column of the statistics workbook's L5 km2 sheet (Country or Archipelago)."
+    },
+    {
+      "name": "l5_code",
+      "type": "int32",
+      "description": "Level 5 class code, the most detailed level (shapefile L5_CODE, gridcode, GRIDCODE or L5_CODE_1)."
+    },
+    {
+      "name": "l1_code",
+      "type": "int32",
+      "description": "Level 1 code: oceanic or continental reef (code table L1_CODE_N)."
+    },
+    {
+      "name": "l1_class",
+      "type": "large_string",
+      "description": "Level 1 class name (code table L1_ATTRIB_N)."
+    },
+    {
+      "name": "l2_code",
+      "type": "int32",
+      "description": "Level 2 code: reef complex type, e.g. oceanic or continental atoll (code table L2_CODE_N)."
+    },
+    {
+      "name": "l2_class",
+      "type": "large_string",
+      "description": "Level 2 class name (code table L2_ATTRIB_N)."
+    },
+    {
+      "name": "l3_code",
+      "type": "int32",
+      "description": "Level 3 code: atoll part, e.g. lagoon, rim, patch (code table L3_CODE_N)."
+    },
+    {
+      "name": "l3_class",
+      "type": "large_string",
+      "description": "Level 3 class name (code table L3_ATTRIB_N)."
+    },
+    {
+      "name": "l4_code",
+      "type": "int32",
+      "description": "Level 4 code: geomorphological class, e.g. reef flat, forereef, deep lagoon (code table L4_CODE_N)."
+    },
+    {
+      "name": "l4_class",
+      "type": "large_string",
+      "description": "Level 4 class name (code table L4_ATTRIB_N)."
+    },
+    {
+      "name": "reef",
+      "type": "bool",
+      "description": "True for sedimentary or hard-bottom reef areas (code table REEF)."
+    },
+    {
+      "name": "land",
+      "type": "bool",
+      "description": "True for terrestrial area (code table LAND)."
+    },
+    {
+      "name": "depth_code",
+      "type": "int32",
+      "description": "Depth code (code table DEPTH_CODE)."
+    },
+    {
+      "name": "depth_class",
+      "type": "large_string",
+      "description": "Depth class: shallow, variable, deep or land (code table DEPTH_ATTRIB)."
+    },
+    {
+      "name": "rb_depth_code",
+      "type": "int32",
+      "description": "ReefBase depth and reef code (code table RB_DEPTH_CODE)."
+    },
+    {
+      "name": "rb_depth_class",
+      "type": "large_string",
+      "description": "ReefBase class combining depth and reef/non-reef, e.g. shallow_reef (code table RB_DEPTH_ATTRIB)."
+    },
+    {
+      "name": "area_km2",
+      "type": "double",
+      "description": "Polygon area in km² as published (shapefile surf_km2; converted from m² for Cato Reef and Taka Garlarang)."
+    },
+    {
+      "name": "source_epsg",
+      "type": "int32",
+      "description": "EPSG code of the source shapefile's CRS: 4326 or a WGS 84 UTM zone (build)."
+    },
+    {
+      "name": "source_doi",
+      "type": "large_string",
+      "description": "DOI of the DataSuds dataset the polygon came from (build)."
+    },
+    {
+      "name": "source_file",
+      "type": "large_string",
+      "description": "Source zip archive and shapefile member, as zip/member.shp (build)."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Polygon geometry in EPSG:4326, repaired with make_valid."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Bounding box of the geometry (GeoParquet 1.1 covering column) for spatial filters."
+    }
+  ],
+  "title": "Atoll geomorphology polygons",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.8876019,
+          -29.98358,
+          179.875382,
+          28.460906
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "providers": [
+    {
+      "name": "IRD, UMR ENTROPIE (Serge Andréfouët)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://dataverse.ird.fr/dataverse/MCRMP"
+    },
+    {
+      "name": "Numbers & Strings",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/numbersandstrings"
+    }
+  ],
+  "assets": {
+    "mcrmp-atolls-geomorphology": {
+      "href": "https://data.source.coop/numbersandstrings/mcrmp-atolls/geomorphology/mcrmp-atolls-geomorphology.parquet",
+      "type": "application/vnd.apache.parquet",
+      "file:size": 102007105,
+      "file:checksum": "1220aa3bff3350d4481e08ebe2ff8022bc76cd3a9c9304456147d3842b4d8d11b53a",
+      "roles": [
+        "data"
+      ],
+      "title": "Atoll geomorphology polygons (GeoParquet)",
+      "description": "Reef and lagoon polygons of 597 atolls, merged from the six DataSuds regional shapefile datasets, EPSG:4326."
+    },
+    "mcrmp-atolls-geomorphology-tiles": {
+      "href": "https://data.source.coop/numbersandstrings/mcrmp-atolls/geomorphology/mcrmp-atolls-geomorphology.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "file:size": 78447120,
+      "file:checksum": "12204959edde4fc9e6ccd18a18a41127c943f663f06cbf5b9d107b5dd9acd2858f3c",
+      "roles": [
+        "visual"
+      ],
+      "title": "Atoll geomorphology map tiles (PMTiles)",
+      "description": "Vector tiles, zoom 0-14, with layers `geomorphology` (polygons) and `atolls` (points for low zooms)."
+    },
+    "styles/default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Atoll structure (Level 3)",
+      "file:size": 1548,
+      "file:checksum": "1220a900f3b277d28eac19455f362d6f928627f7278d19be35f611211f931bb7c4f4",
+      "description": "Polygons colored by Level 3 class (atoll lagoon, rim, patch, drowned atoll and their land parts)."
+    },
+    "styles/detailed-geomorphology": {
+      "href": "./styles/detailed-geomorphology.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Detailed geomorphology (Level 4)",
+      "file:size": 1837,
+      "file:checksum": "12209d71d8726bd09741830178d4b105da999ebfbe17212e5faa69dd2b13a51d8ec8",
+      "description": "Polygons colored by the 13 Level 4 classes that cover most area or most polygons; others grey."
+    },
+    "styles/reef-and-depth": {
+      "href": "./styles/reef-and-depth.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Reef and depth",
+      "file:size": 1556,
+      "file:checksum": "1220f832e5741ff20338cb467fc40ed29b0a39346f6c86435da5a79cec73a5ed13e1",
+      "description": "Polygons colored by the ReefBase class combining depth and reef/non-reef."
+    },
+    "thumbnail": {
+      "href": "./mcrmp-atolls-geomorphology.thumb.jpg",
+      "type": "image/jpeg",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 4385,
+      "file:checksum": "12200eca155c6f9863ab6a8c01818d2e49c01093c8f17d52c4ef5babf90b685b8013",
+      "title": "Thumbnail",
+      "description": "Preview of the default style."
+    }
+  }
+}

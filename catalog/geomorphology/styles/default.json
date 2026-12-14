@@ -1,0 +1,81 @@
+{
+  "version": 8,
+  "name": "Atoll structure (Level 3)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../mcrmp-atolls-geomorphology.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "l3_class-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "geomorphology",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "l3_class"
+          ],
+          "Atoll lagoon",
+          "#4fa3d9",
+          "Drowned atoll",
+          "#1f3f7a",
+          "Atoll rim",
+          "#f2a65a",
+          "Atoll rim land",
+          "#3f8f3f",
+          "Atoll patch",
+          "#e0607e",
+          "Uplifted atoll",
+          "#8c6d46",
+          "Atoll patch land",
+          "#9bc53d",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "atoll-markers",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "atolls",
+      "maxzoom": 8,
+      "paint": {
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          2,
+          7,
+          5
+        ],
+        "circle-color": "#ff6f3c",
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 0.75,
+        "circle-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          1,
+          8,
+          0
+        ]
+      }
+    }
+  ]
+}

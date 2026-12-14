@@ -1,0 +1,46 @@
+title: "Atoll geomorphology polygons"
+
+description: >-
+  Reef and lagoon polygons for 597 atolls mapped by the Millennium Coral Reef
+  Mapping Project, merged from the six regional DataSuds shapefile datasets
+  into one GeoParquet file in EPSG:4326. Each polygon carries its Level 5
+  code and the Level 1 to 4 classes, depth class, and reef and land flags
+  from the publisher's code table, plus the publisher's area in km². The
+  `atoll_id` column joins to the atolls and statistics collections. See
+  [AGENTS.md](AGENTS.md) for column meanings, quirks, and tested queries.
+
+keywords:
+  - "Coral reefs"
+  - "Atolls"
+  - "Geomorphology"
+  - "Lagoon"
+  - "Reef flat"
+  - "Landsat"
+
+processing_notes: >-
+  Source: 597 zipped shapefiles from DataSuds datasets 10.23708/ANJCRV (Asia),
+  JXNMFY (Australia), LHTEVZ (France), OCEC0S (Indian Ocean and Red Sea),
+  6ZNSA3 (Caribbean and Atlantic), and OS20O0 (Pacific), version 1.1.
+  Steps, in tools/build_data.py: (1) read each shapefile in its own CRS
+  (481 in EPSG:4326, 116 in a WGS 84 UTM zone, recorded in `source_epsg`);
+  (2) take the Level 5 code from whichever of L5_CODE, gridcode, GRIDCODE,
+  or L5_CODE_1 the file uses; (3) repair invalid rings with make_valid and
+  keep polygon parts; (4) reproject to EPSG:4326 and split any ring that
+  crosses the antimeridian (none do in this release); (5) decode Level 1-4
+  classes, depth classes, and the REEF and LAND flags from
+  Millennium-Codes-Reefbase-2023-Atoll-Codes.xlsx (10.23708/OKTEFB), which
+  agrees with every polygon's own L4 label; (6) assign `atoll_id` by
+  matching each shapefile to the nearest centroid in Lat-Long_atolls-598.csv
+  (all matches one-to-one, within 15 km); (7) write Hilbert-sorted
+  GeoParquet 1.1 with a bbox column, and PMTiles (zoom 0-14) with
+  tippecanoe, which also carry an `atolls` point layer for low zooms.
+
+known_issues: >-
+  Gilbert Reef 2 (New Caledonia) is listed in the centroid file but has no
+  shapefile upstream, so it has no polygons here. The Cato Reef and Taka
+  Garlarang shapefiles store square metres in their surf_km2 column; the
+  build divides those two by 10^6, after which they match the publisher's
+  statistics. `area_km2` is the publisher's value; for atolls near the
+  antimeridian (Fiji, Tonga) it runs 5-10% above the geodesic area of the
+  same polygon, so recompute area from geometry where that matters (see
+  AGENTS.md). Polygons follow 30 m Landsat pixel edges.

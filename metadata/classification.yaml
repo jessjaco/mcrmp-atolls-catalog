@@ -1,0 +1,23 @@
+title: "MCRMP atoll classification codes"
+
+description: >-
+  The publisher's definition of the Level 1 to Level 5 attributes used in
+  the MCRMP atoll maps: one row per Level 5 code with its Level 1 to 4 codes
+  and classes, depth class, the REEF and LAND flags, and the ReefBase
+  depth/reef class. The geomorphology and statistics collections are decoded
+  with this table. See [AGENTS.md](AGENTS.md).
+
+keywords:
+  - "Coral reefs"
+  - "Classification"
+  - "Code list"
+
+processing_notes: >-
+  Source: Millennium-Codes-Reefbase-2023-Atoll-Codes.xlsx (DataSuds
+  10.23708/OKTEFB), described by the publisher as the "Definition of the
+  Level 1 to Level 5 attributes used for the polygons of the GIS shapefile
+  created by MCRMP". Columns are renamed to lowercase (L4_ATTRIB_N becomes
+  l4_class, and so on) and text is trimmed. Built by tools/build_data.py.
+
+known_issues: >-
+  Code 1000 is defined here but used by no polygon in this release.

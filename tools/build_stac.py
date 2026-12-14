@@ -1,0 +1,198 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pyyaml"]
+# ///
+"""Generate the published STAC metadata in catalog/ with the Portolan CLI.
+
+The CLI needs the data files next to the metadata, and catalog/ holds only
+metadata, so the CLI runs in a fresh workspace (.build/mcrmp-atolls) each time:
+
+1. hard-link staging/ data files into the workspace
+2. copy the committed styles and AGENTS.md files from catalog/
+3. write .portolan/metadata.yaml at each level from metadata/*.yaml
+4. portolan init and add, then merge metadata/stac.yaml (asset titles and
+   column descriptions) into each collection, then portolan readme and check
+5. copy the generated JSON, READMEs and thumbnails back into catalog/, with
+   data hrefs made absolute so they resolve to the bucket copy
+
+Run tools/build_data.py and tools/build_styles.py first.
+
+    uv run tools/build_stac.py
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+CATALOG = ROOT / "catalog"
+STAGING = ROOT / "staging"
+WORKSPACE = ROOT / ".build" / "mcrmp-atolls"
+METADATA = ROOT / "metadata"
+PORTOLAN = ["uvx", "--quiet", "--from", "portolan-cli==0.10.0", "portolan"]
+COLLECTIONS = ["geomorphology", "atolls", "statistics", "classification"]
+DATA_SUFFIXES = (".parquet", ".pmtiles")
+REPOSITORY = "https://github.com/jessjaco/mcrmp-atolls-catalog"
+
+
+def main() -> None:
+    """Rebuild the workspace, run the CLI, and copy metadata into catalog/."""
+    public_base = read_public_base()
+    prepare_workspace()
+    root = load_level("catalog")
+    run_portolan(["init", "--auto", "--id", "mcrmp-atolls", "--title", root["title"],
+                  "--license", root["license"]])
+    write_portolan_config()
+    write_metadata_files()
+    run_portolan(["add", "."])
+    enrich_collections()
+    run_portolan(["readme"])
+    run_portolan(["check"], check=False)
+    copy_outputs(public_base)
+
+
+# --- Workspace ------------------------------------------------------------
+
+def prepare_workspace() -> None:
+    """Fresh workspace with data hard-linked and committed docs and styles copied."""
+    # A second `portolan add --force` in one workspace fails in portolan-cli 0.10.0,
+    # so every build starts from an empty directory
+    shutil.rmtree(WORKSPACE, ignore_errors=True)
+    WORKSPACE.mkdir(parents=True)
+    for collection in COLLECTIONS:
+        target = WORKSPACE / collection
+        target.mkdir()
+        for data_file in sorted((STAGING / collection).glob("*")):
+            if data_file.suffix in DATA_SUFFIXES:
+                os.link(data_file, target / data_file.name)
+        copy_if_exists(CATALOG / collection / "AGENTS.md", target / "AGENTS.md")
+        styles = CATALOG / collection / "styles"
+        if styles.is_dir():
+            shutil.copytree(styles, target / "styles")
+    copy_if_exists(CATALOG / "AGENTS.md", WORKSPACE / "AGENTS.md")
+
+
+def copy_if_exists(source: Path, target: Path) -> None:
+    """Copy a file when it exists."""
+    if source.exists():
+        shutil.copy2(source, target)
+
+
+def run_portolan(args: list[str], check: bool = True) -> None:
+    """Run a Portolan CLI command in the workspace."""
+    print(f"$ portolan {' '.join(args)}")
+    subprocess.run([*PORTOLAN, *args], cwd=WORKSPACE, check=check)
+
+
+# --- Metadata -------------------------------------------------------------
+
+def load_level(level: str) -> dict:
+    """metadata/common.yaml overlaid with metadata/<level>.yaml."""
+    merged = yaml.safe_load((METADATA / "common.yaml").read_text())
+    merged.update(yaml.safe_load((METADATA / f"{level}.yaml").read_text()))
+    return merged
+
+
+def write_metadata_files() -> None:
+    """Write .portolan/metadata.yaml for the root and each collection."""
+    levels = {"catalog": WORKSPACE, **{name: WORKSPACE / name for name in COLLECTIONS}}
+    for level, directory in levels.items():
+        target = directory / ".portolan" / "metadata.yaml"
+        target.parent.mkdir(exist_ok=True)
+        target.write_text(yaml.safe_dump(load_level(level), sort_keys=False, allow_unicode=True))
+
+
+def write_portolan_config() -> None:
+    """Enable tabular collections (statistics and classification have no geometry)."""
+    config = WORKSPACE / ".portolan" / "config.yaml"
+    config.write_text(config.read_text() + "\ntabular:\n  enabled: true\n")
+
+
+def enrich_collections() -> None:
+    """Merge asset titles/descriptions and column descriptions from metadata/stac.yaml."""
+    enrichment = yaml.safe_load((METADATA / "stac.yaml").read_text())
+    for collection in COLLECTIONS:
+        path = WORKSPACE / collection / "collection.json"
+        stac = json.loads(path.read_text())
+        extra = enrichment[collection]
+        for key, fields in extra["assets"].items():
+            stac["assets"][key].update(fields)
+        for column in stac.get("table:columns", []):
+            if column["name"] not in extra["columns"]:
+                raise ValueError(f"{collection}: column {column['name']} has no description in metadata/stac.yaml")
+            column["description"] = extra["columns"][column["name"]]
+        write_json(path, stac)
+
+
+# --- Outputs --------------------------------------------------------------
+
+def copy_outputs(public_base: str) -> None:
+    """Copy generated metadata into catalog/, rewriting data hrefs to absolute URLs."""
+    root_catalog = json.loads((WORKSPACE / "catalog.json").read_text())
+    write_json(CATALOG / "catalog.json", finish_root(root_catalog, public_base))
+    shutil.copy2(WORKSPACE / "README.md", CATALOG / "README.md")
+    copy_agents_stub(WORKSPACE, CATALOG)
+
+    for collection in COLLECTIONS:
+        source, target = WORKSPACE / collection, CATALOG / collection
+        target.mkdir(exist_ok=True)
+        stac = json.loads((source / "collection.json").read_text())
+        write_json(target / "collection.json", absolutize_data_hrefs(stac, f"{public_base}/{collection}"))
+        shutil.copy2(source / "README.md", target / "README.md")
+        copy_agents_stub(source, target)
+        for thumbnail in source.glob("*.thumb.*"):
+            shutil.copy2(thumbnail, target / thumbnail.name)
+
+
+def finish_root(stac: dict, public_base: str) -> dict:
+    """Add self, vcs and issues links to the root."""
+    extra_links = [
+        {"rel": "self", "href": f"{public_base}/catalog.json", "type": "application/json"},
+        {"rel": "vcs", "href": REPOSITORY, "title": "Source repository"},
+        {"rel": "issues", "href": f"{REPOSITORY}/issues", "title": "Issue tracker"},
+    ]
+    keep = [link for link in stac["links"] if link["rel"] not in {"self", "vcs", "issues"}]
+    stac["links"] = keep + extra_links
+    return stac
+
+
+def absolutize_data_hrefs(stac: dict, collection_base: str) -> dict:
+    """Point data asset and link hrefs at the bucket copy of each file."""
+    def absolute(href: str) -> str:
+        if href.startswith("./") and href.endswith(DATA_SUFFIXES):
+            return f"{collection_base}/{href[2:]}"
+        return href
+
+    for asset in stac.get("assets", {}).values():
+        asset["href"] = absolute(asset["href"])
+    for link in stac.get("links", []):
+        link["href"] = absolute(link["href"])
+    return stac
+
+
+def copy_agents_stub(source: Path, target: Path) -> None:
+    """Copy the CLI's AGENTS.md stub only where no hand-written guide exists yet."""
+    if not (target / "AGENTS.md").exists():
+        shutil.copy2(source / "AGENTS.md", target / "AGENTS.md")
+
+
+def write_json(path: Path, data: dict) -> None:
+    """Write indented JSON with a trailing newline."""
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+
+def read_public_base() -> str:
+    """public_base from catalog.publish.yaml, without a trailing slash."""
+    for line in (ROOT / "catalog.publish.yaml").read_text().splitlines():
+        if line.startswith("public_base:"):
+            return line.split(":", 1)[1].strip().rstrip("/")
+    raise ValueError("catalog.publish.yaml sets no public_base")
+
+
+if __name__ == "__main__":
+    main()
