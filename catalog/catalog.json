@@ -1,39 +1,70 @@
 {
   "type": "Catalog",
+  "id": "mcrmp-atolls",
   "stac_version": "1.1.0",
-  "stac_extensions": [
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json"
-  ],
-  "id": "example-catalog",
-  "title": "Example Catalog",
-  "description": "TODO(setup): one or two sentences saying what this catalog holds, who produced the data, and who it is for. A person and an agent both read this first.",
+  "description": "A cloud-native mirror of the [Millennium Coral Reef Mapping Project](https://dataverse.ird.fr/dataverse/MCRMP) (MCRMP) census of 598 atolls, published by IRD on [DataSuds](https://dataverse.ird.fr/dataverse/Atolls). MCRMP mapped coral reefs worldwide at geomorphological scale by photo-interpretation of Landsat 7 and Landsat 8 images at 30 m resolution, with a five-level hierarchical classification. This catalog carries the reef polygons of 597 atolls as one GeoParquet file with map tiles, a point per atoll, the publisher's per-atoll area statistics, and the code table that defines each class. Start with the [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/AGENTS.md) guide for join keys and tested queries, or open a collection in the data browser.",
   "links": [
     {
       "rel": "root",
       "href": "./catalog.json",
-      "type": "application/json"
+      "type": "application/json",
+      "title": "Atolls of the World (MCRMP)"
     },
     {
-      "rel": "describedby",
-      "href": "./README.md",
-      "type": "text/markdown",
-      "title": "Catalog README"
+      "rel": "child",
+      "href": "./atolls/collection.json",
+      "type": "application/json",
+      "title": "Atoll locations"
+    },
+    {
+      "rel": "child",
+      "href": "./geomorphology/collection.json",
+      "type": "application/json",
+      "title": "Atoll geomorphology polygons"
+    },
+    {
+      "rel": "child",
+      "href": "./classification/collection.json",
+      "type": "application/json",
+      "title": "MCRMP atoll classification codes"
+    },
+    {
+      "rel": "child",
+      "href": "./statistics/collection.json",
+      "type": "application/json",
+      "title": "Atoll area statistics"
     },
     {
       "rel": "agents",
       "href": "./AGENTS.md",
       "type": "text/markdown",
-      "title": "Catalog agent guide"
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/numbersandstrings/mcrmp-atolls/catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "vcs",
-      "href": "https://github.com/TODO(setup)",
+      "href": "https://github.com/jessjaco/mcrmp-atolls-catalog",
       "title": "Source repository"
     },
     {
       "rel": "issues",
-      "href": "https://github.com/TODO(setup)/issues",
+      "href": "https://github.com/jessjaco/mcrmp-atolls-catalog/issues",
       "title": "Issue tracker"
     }
-  ]
+  ],
+  "title": "Atolls of the World (MCRMP)",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "updated": "2026-12-14T16:38:20Z"
 }

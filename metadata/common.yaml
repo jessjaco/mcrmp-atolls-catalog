@@ -1,0 +1,40 @@
+# Fields shared by the catalog root and every collection.
+# tools/build_stac.py merges this file under each level's own file
+# (metadata/<level>.yaml) to write .portolan/metadata.yaml for the Portolan CLI.
+
+contact:
+  name: "Numbers & Strings"
+  email: "jesse@numbersandstrings.com"
+
+license: "CC-BY-NC-SA-4.0"
+license_url: "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+
+providers:
+  # Dataverse "producer" and "author" fields of every MCRMP atoll dataset
+  - name: "IRD, UMR ENTROPIE (Serge Andréfouët)"
+    roles: ["producer", "licensor"]
+    url: "https://dataverse.ird.fr/dataverse/MCRMP"
+  - name: "Numbers & Strings"
+    roles: ["host"]
+    url: "https://source.coop/numbersandstrings"
+
+source_url: "https://dataverse.ird.fr/dataverse/Atolls"
+
+attribution: "Andréfouët, S. (IRD, UMR ENTROPIE), Millennium Coral Reef Mapping Project"
+
+citation: >-
+  Andréfouët, S., Paul, M. 2023. Atolls of the world: A reappraisal from an
+  optical remote sensing and global mapping perspective. Marine Pollution
+  Bulletin 194, 115400.
+
+doi: "10.1016/j.marpolbul.2023.115400"
+
+# Keywords from the DataSuds dataset records, plus the project's own terms
+keywords:
+  - "Coral reefs"
+  - "Atolls"
+  - "Geomorphology"
+  - "Remote sensing"
+  - "Landsat"
+  - "Oceanography"
+  - "Millennium Coral Reef Mapping Project"

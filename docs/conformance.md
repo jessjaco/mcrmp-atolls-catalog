@@ -31,6 +31,16 @@ means. Review the new rules before you raise the bounds.
 
 None.
 
+## Known warnings
+
+Warnings do not fail the gate and need no `ACCEPTED` entry. These are
+expected, and should not be "fixed" by changing the catalog:
+
+| Rule | Where | Why it fires | Tracking |
+|---|---|---|---|
+| PTL-DAT-005 | `atolls`, `geomorphology` | The collection bbox crosses the antimeridian (west 37.40 > east -33.66), which STAC allows. The check compares it with a naive asset union of [-180, 180] and calls it inconsistent, though the crossing box contains every feature. The crossing box makes clients frame the atolls (Indian Ocean to Caribbean, centered on the Pacific) instead of Africa. | upstream issue not yet filed |
+| PTL-PRO-002 | all collections (info) | No `canonical` link. DataSuds publishes no STAC catalog to point at. | none needed |
+
 <!--
 When you accept one, add a row and a section explaining it, like this:
 

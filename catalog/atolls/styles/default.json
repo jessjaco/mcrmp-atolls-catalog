@@ -1,0 +1,63 @@
+{
+  "version": 8,
+  "name": "Atolls by mapped area",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../mcrmp-atolls.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "atolls-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "atolls",
+      "paint": {
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "sqrt",
+            [
+              "coalesce",
+              [
+                "get",
+                "mapped_area_km2"
+              ],
+              0
+            ]
+          ],
+          0,
+          3,
+          10,
+          5,
+          100,
+          14
+        ],
+        "circle-color": [
+          "case",
+          [
+            "get",
+            "mapped"
+          ],
+          "#ff6f3c",
+          "rgba(0,0,0,0)"
+        ],
+        "circle-stroke-color": [
+          "case",
+          [
+            "get",
+            "mapped"
+          ],
+          "#ffffff",
+          "#ff6f3c"
+        ],
+        "circle-stroke-width": 1,
+        "circle-opacity": 0.85
+      }
+    }
+  ]
+}

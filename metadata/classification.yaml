@@ -1,0 +1,39 @@
+title: "MCRMP atoll classification codes"
+
+description: >-
+  The publisher's definition of the Level 1 to Level 5 attributes used in
+  the MCRMP atoll maps: one row per Level 5 code with its Level 1 to 4 codes
+  and classes, depth class, the REEF and LAND flags, and the ReefBase
+  depth/reef class. The geomorphology and statistics collections are decoded
+  with this table. See [AGENTS.md](https://source.coop/numbersandstrings/mcrmp-atolls/classification/AGENTS.md).
+
+keywords:
+  - "Coral reefs"
+  - "Classification"
+  - "Code list"
+
+processing_notes: >-
+  Source: Millennium-Codes-Reefbase-2023-Atoll-Codes.xlsx (DataSuds
+  10.23708/OKTEFB), described by the publisher as the "Definition of the
+  Level 1 to Level 5 attributes used for the polygons of the GIS shapefile
+  created by MCRMP". Columns are renamed to lowercase (L4_ATTRIB_N becomes
+  l4_class, and so on) and text is trimmed. Built by tools/build_data.py.
+
+known_issues: >-
+  Code 1000 is defined here but used by no polygon in this release.
+
+# Quick Start examples in the README; absolute URLs so they run anywhere
+examples:
+  - engine: duckdb
+    description: "The Level 3 and Level 4 hierarchy (DuckDB)"
+    code: |
+      SELECT DISTINCT l3_class, l4_code, l4_class
+      FROM read_parquet('https://data.source.coop/numbersandstrings/mcrmp-atolls/classification/mcrmp-classification-codes.parquet')
+      ORDER BY l3_class, l4_code;
+  - engine: python
+    description: "Load the table (pandas)"
+    code: |
+      import pandas as pd
+
+      df = pd.read_parquet("https://data.source.coop/numbersandstrings/mcrmp-atolls/classification/mcrmp-classification-codes.parquet")
+      print(df.head())

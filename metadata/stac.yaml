@@ -1,0 +1,114 @@
+# Asset titles and descriptions, and table:columns descriptions, that the
+# Portolan CLI cannot take from metadata.yaml. tools/build_stac.py merges these
+# into each collection.json after `portolan add`. Sources: the publisher's
+# readmes and code table (DataSuds 10.23708/OKTEFB) unless marked "build".
+
+geomorphology:
+  assets:
+    mcrmp-atolls-geomorphology:
+      title: "Atoll geomorphology polygons (GeoParquet)"
+      description: "Reef and lagoon polygons of 597 atolls, merged from the six DataSuds regional shapefile datasets, EPSG:4326."
+    mcrmp-atolls-geomorphology-tiles:
+      title: "Atoll geomorphology map tiles (PMTiles)"
+      description: "Vector tiles, zoom 0-14, with layers `geomorphology` (polygons) and `atolls` (points for low zooms)."
+    styles/default:
+      description: "Polygons colored by Level 3 class (atoll lagoon, rim, patch, drowned atoll and their land parts)."
+    styles/reef-and-depth:
+      description: "Polygons colored by the ReefBase class combining depth and reef/non-reef."
+    styles/detailed-geomorphology:
+      description: "Polygons colored by the 13 Level 4 classes that cover most area or most polygons; others grey."
+    thumbnail:
+      title: "Thumbnail"
+      description: "Preview of the default style."
+  columns:
+    atoll_id: "Join key to the atolls and statistics collections: lowercase slug of country and atoll name (build)."
+    atoll: "Atoll name as spelled in Lat-Long_atolls-598.csv."
+    country: "Country or territory as given in Lat-Long_atolls-598.csv (Pays)."
+    region: "First grouping column of the statistics workbook's L5 km2 sheet (Country or Region)."
+    archipelago: "Second grouping column of the statistics workbook's L5 km2 sheet (Country or Archipelago)."
+    l5_code: "Level 5 class code, the most detailed level (shapefile L5_CODE, gridcode, GRIDCODE or L5_CODE_1)."
+    l1_code: "Level 1 code: oceanic or continental reef (code table L1_CODE_N)."
+    l1_class: "Level 1 class name (code table L1_ATTRIB_N)."
+    l2_code: "Level 2 code: reef complex type, e.g. oceanic or continental atoll (code table L2_CODE_N)."
+    l2_class: "Level 2 class name (code table L2_ATTRIB_N)."
+    l3_code: "Level 3 code: atoll part, e.g. lagoon, rim, patch (code table L3_CODE_N)."
+    l3_class: "Level 3 class name (code table L3_ATTRIB_N)."
+    l4_code: "Level 4 code: geomorphological class, e.g. reef flat, forereef, deep lagoon (code table L4_CODE_N)."
+    l4_class: "Level 4 class name (code table L4_ATTRIB_N)."
+    reef: "True for sedimentary or hard-bottom reef areas (code table REEF)."
+    land: "True for terrestrial area (code table LAND)."
+    depth_code: "Depth code (code table DEPTH_CODE)."
+    depth_class: "Depth class: shallow, variable, deep or land (code table DEPTH_ATTRIB)."
+    rb_depth_code: "ReefBase depth and reef code (code table RB_DEPTH_CODE)."
+    rb_depth_class: "ReefBase class combining depth and reef/non-reef, e.g. shallow_reef (code table RB_DEPTH_ATTRIB)."
+    area_km2: "Polygon area in km² as published (shapefile surf_km2; converted from m² for Cato Reef and Taka Garlarang)."
+    source_epsg: "EPSG code of the source shapefile's CRS: 4326 or a WGS 84 UTM zone (build)."
+    source_doi: "DOI of the DataSuds dataset the polygon came from (build)."
+    source_file: "Source zip archive and shapefile member, as zip/member.shp (build)."
+    geometry: "Polygon geometry in EPSG:4326, repaired with make_valid."
+    bbox: "Bounding box of the geometry (GeoParquet 1.1 covering column) for spatial filters."
+
+atolls:
+  assets:
+    mcrmp-atolls:
+      title: "Atoll locations (GeoParquet)"
+      description: "One point per atoll, 598 rows, at the publisher's barycenter, EPSG:4326."
+    mcrmp-atolls-tiles:
+      title: "Atoll locations map tiles (PMTiles)"
+      description: "Vector tiles, zoom 0-10, layer `atolls`."
+    styles/default:
+      description: "Atoll points sized by mapped area; the one unmapped atoll is hollow."
+    thumbnail:
+      title: "Thumbnail"
+      description: "Preview of the default style."
+  columns:
+    atoll_id: "Unique join key to the geomorphology and statistics collections: lowercase slug of country and atoll name (build)."
+    atoll: "Atoll name as spelled in Lat-Long_atolls-598.csv."
+    stats_atoll: "Atoll name as spelled in the statistics workbook; null for the unmapped atoll."
+    country: "Country or territory as given in Lat-Long_atolls-598.csv (Pays)."
+    region: "First grouping column of the statistics workbook's L5 km2 sheet (Country or Region)."
+    archipelago: "Second grouping column of the statistics workbook's L5 km2 sheet (Country or Archipelago)."
+    mapped: "False only for Gilbert Reef 2 (New Caledonia), which has no shapefile upstream (build)."
+    mapped_area_km2: "Sum of area_km2 over the atoll's geomorphology polygons (build)."
+    reef_area_km2: "Sum of area_km2 over the atoll's polygons where reef is true (build)."
+    polygon_count: "Number of geomorphology polygons mapped for the atoll (build)."
+    source_doi: "DOI of the DataSuds dataset holding the atoll's shapefile (build)."
+    source_file: "Source zip archive and shapefile member, as zip/member.shp (build)."
+    geometry: "Barycenter of the atoll, WGS84 (Lat-Long_atolls-598.csv)."
+    bbox: "Bounding box of the geometry (GeoParquet 1.1 covering column)."
+
+statistics:
+  assets:
+    mcrmp-atolls-statistics:
+      title: "Atoll area statistics (Parquet)"
+      description: "Publisher's Level 4 and Level 5 class areas per atoll, in long format, from Atolls_Statistics-598.xlsx."
+  columns:
+    atoll_id: "Join key to the atolls and geomorphology collections (build)."
+    level: "Classification level of the row: 4 or 5."
+    code: "Level 4 code when level is 4, Level 5 code when level is 5."
+    class: "Level 4 class name; for Level 5 rows, the Level 4 class the code belongs to."
+    area_km2: "Surface area in km² (publisher's statistics workbook, Unit: km2)."
+
+classification:
+  assets:
+    mcrmp-classification-codes:
+      title: "MCRMP atoll classification codes (Parquet)"
+      description: "One row per Level 5 code with its Level 1-4 codes and classes and attributes, from Millennium-Codes-Reefbase-2023-Atoll-Codes.xlsx."
+  columns:
+    l5_code: "Level 5 class code (L5_CODE). Unique."
+    source: "Source column of the code table; the publisher does not define it further."
+    year: "Year column of the code table; the publisher does not define it further."
+    l1_code: "Level 1 code (L1_CODE_N)."
+    l1_class: "Level 1 class: oceanic or continental (L1_ATTRIB_N)."
+    l2_code: "Level 2 code (L2_CODE_N)."
+    l2_class: "Level 2 class, the reef complex type (L2_ATTRIB_N)."
+    l3_code: "Level 3 code (L3_CODE_N)."
+    l3_class: "Level 3 class, the atoll part (L3_ATTRIB_N)."
+    l4_code: "Level 4 code (L4_CODE_N). Not unique: several Level 5 codes share one."
+    l4_class: "Level 4 class, the geomorphological unit (L4_ATTRIB_N)."
+    reef: "True for sedimentary or hard-bottom reef areas (REEF)."
+    depth_code: "Depth code (DEPTH_CODE)."
+    depth_class: "Depth class: shallow, variable, deep or land (DEPTH_ATTRIB)."
+    land: "True for terrestrial area (LAND)."
+    rb_depth_code: "ReefBase depth and reef code (RB_DEPTH_CODE)."
+    rb_depth_class: "ReefBase class combining depth and reef/non-reef (RB_DEPTH_ATTRIB)."
