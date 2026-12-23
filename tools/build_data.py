@@ -393,7 +393,7 @@ def write_geomorphology(polygons: gpd.GeoDataFrame, atolls: gpd.GeoDataFrame) ->
     print(f"polygons split at the antimeridian: {len(crossing)} in atolls {sorted(crossing.loc[:, 'atoll_id'].unique())}")
     out_dir = STAGING / "geomorphology"
     # Keep each atoll's polygons together in small row groups, so a filter on
-    # atoll_id reads one or two groups of about 2 MB instead of the whole file
+    # atoll_id reads one to three groups of about 2 MB instead of the whole file
     write_geoparquet(
         polygons, out_dir / "mcrmp-atolls-geomorphology.parquet",
         sort_by=["atoll_id"], row_group_size=2_000,
