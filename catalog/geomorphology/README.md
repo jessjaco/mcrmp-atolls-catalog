@@ -48,12 +48,12 @@ Reef and lagoon polygons for 597 atolls mapped by the Millennium Coral Reef Mapp
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./mcrmp-atolls-geomorphology.parquet | 97.3 MB | 1220aa3bff33... |
-| ./mcrmp-atolls-geomorphology.pmtiles | 74.8 MB | 12204959edde... |
+| ./mcrmp-atolls-geomorphology.parquet | 97.1 MB | 1220625e3db3... |
+| ./mcrmp-atolls-geomorphology.pmtiles | 74.8 MB | 1220174f95e8... |
 | ./styles/default.json | 1.5 KB | 1220a900f3b2... |
 | ./styles/detailed-geomorphology.json | 1.8 KB | 12209d71d872... |
 | ./styles/reef-and-depth.json | 1.5 KB | 1220f832e574... |
-| ./mcrmp-atolls-geomorphology.thumb.jpg | 4.3 KB | 12200eca155c... |
+| ./mcrmp-atolls-geomorphology.thumb.jpg | 4.3 KB | 1220c3e2d55b... |
 
 ## Quick Start
 
@@ -89,7 +89,7 @@ print(gdf.loc[:, ["l4_class", "area_km2"]].head())
 
 ## Processing Notes
 
-Source: 597 zipped shapefiles from DataSuds datasets 10.23708/ANJCRV (Asia), JXNMFY (Australia), LHTEVZ (France), OCEC0S (Indian Ocean and Red Sea), 6ZNSA3 (Caribbean and Atlantic), and OS20O0 (Pacific), version 1.1. Steps, in tools/build_data.py: (1) read each shapefile in its own CRS (481 in EPSG:4326, 116 in a WGS 84 UTM zone, recorded in `source_epsg`); (2) take the Level 5 code from whichever of L5_CODE, gridcode, GRIDCODE, or L5_CODE_1 the file uses; (3) repair invalid rings with make_valid and keep polygon parts; (4) reproject to EPSG:4326 and split any ring that crosses the antimeridian (none do in this release); (5) decode Level 1-4 classes, depth classes, and the REEF and LAND flags from Millennium-Codes-Reefbase-2023-Atoll-Codes.xlsx (10.23708/OKTEFB), which agrees with every polygon's own L4 label; (6) assign `atoll_id` by matching each shapefile to the nearest centroid in Lat-Long_atolls-598.csv (all matches one-to-one, within 15 km); (7) write Hilbert-sorted GeoParquet 1.1 with a bbox column, and PMTiles (zoom 0-14) with tippecanoe, which also carry an `atolls` point layer for low zooms.
+Source: 597 zipped shapefiles from DataSuds datasets 10.23708/ANJCRV (Asia), JXNMFY (Australia), LHTEVZ (France), OCEC0S (Indian Ocean and Red Sea), 6ZNSA3 (Caribbean and Atlantic), and OS20O0 (Pacific), version 1.1. Steps, in tools/build_data.py: (1) read each shapefile in its own CRS (481 in EPSG:4326, 116 in a WGS 84 UTM zone, recorded in `source_epsg`); (2) take the Level 5 code from whichever of L5_CODE, gridcode, GRIDCODE, or L5_CODE_1 the file uses; (3) repair invalid rings with make_valid and keep polygon parts; (4) reproject to EPSG:4326 and split any ring that crosses the antimeridian (none do in this release); (5) decode Level 1-4 classes, depth classes, and the REEF and LAND flags from Millennium-Codes-Reefbase-2023-Atoll-Codes.xlsx (10.23708/OKTEFB), which agrees with every polygon's own L4 label; (6) assign `atoll_id` by matching each shapefile to the nearest centroid in Lat-Long_atolls-598.csv (all matches one-to-one, within 15 km); (7) write GeoParquet 1.1 with a bbox column, sorted by atoll_id and then Hilbert order, in row groups of 2,000 rows, and PMTiles (zoom 0-14) with tippecanoe, which also carry an `atolls` point layer for low zooms.
 
 ## Citation
 

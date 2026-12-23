@@ -37,7 +37,7 @@ One point per atoll in the MCRMP census of 598 atolls, at the barycenter the pub
 | File | Size | Checksum |
 |------|------|----------|
 | ./mcrmp-atolls.parquet | 77.9 KB | 122004689d63... |
-| ./mcrmp-atolls.pmtiles | 611.8 KB | 12203aeb35b3... |
+| ./mcrmp-atolls.pmtiles | 611.8 KB | 12201e08775c... |
 | ./styles/default.json | 1.1 KB | 12202a98a8b0... |
 | ./mcrmp-atolls.thumb.jpg | 5.9 KB | 1220a183e5a1... |
 

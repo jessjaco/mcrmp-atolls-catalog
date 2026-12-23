@@ -53,7 +53,7 @@
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-12-14T16:38:20Z",
+  "updated": "2026-12-23T17:15:39Z",
   "geoparquet:geometry_type": [
     "Point"
   ],
@@ -198,7 +198,7 @@
       "href": "https://data.source.coop/numbersandstrings/mcrmp-atolls/atolls/mcrmp-atolls.pmtiles",
       "type": "application/vnd.pmtiles",
       "file:size": 626484,
-      "file:checksum": "12203aeb35b34eb97625828766189872e39a31883a1c6cc07412030a869a2e41692e",
+      "file:checksum": "12201e08775c09fa59f9e0c4d1c9e191acfd67820bf821d816adbb56113c837f7a71",
       "roles": [
         "visual"
       ],

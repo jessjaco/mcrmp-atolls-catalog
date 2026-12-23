@@ -53,7 +53,7 @@
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-12-14T16:38:20Z",
+  "updated": "2026-12-23T17:15:39Z",
   "geoparquet:geometry_type": [
     "MultiPolygon"
   ],
@@ -246,8 +246,8 @@
     "mcrmp-atolls-geomorphology": {
       "href": "https://data.source.coop/numbersandstrings/mcrmp-atolls/geomorphology/mcrmp-atolls-geomorphology.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 102007105,
-      "file:checksum": "1220aa3bff3350d4481e08ebe2ff8022bc76cd3a9c9304456147d3842b4d8d11b53a",
+      "file:size": 101782055,
+      "file:checksum": "1220625e3db394c0a264c119ed7f8b8ee256e6dc36fa5202f17196573e3517436f8e",
       "roles": [
         "data"
       ],
@@ -258,7 +258,7 @@
       "href": "https://data.source.coop/numbersandstrings/mcrmp-atolls/geomorphology/mcrmp-atolls-geomorphology.pmtiles",
       "type": "application/vnd.pmtiles",
       "file:size": 78447120,
-      "file:checksum": "12204959edde4fc9e6ccd18a18a41127c943f663f06cbf5b9d107b5dd9acd2858f3c",
+      "file:checksum": "1220174f95e8e2a031e319062b382316c7eb66ceae4e78a300552e92fc9bdc61e4e2",
       "roles": [
         "visual"
       ],
@@ -305,8 +305,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 4385,
-      "file:checksum": "12200eca155c6f9863ab6a8c01818d2e49c01093c8f17d52c4ef5babf90b685b8013",
+      "file:size": 4390,
+      "file:checksum": "1220c3e2d55bfe19b1bba6334b4a908864b3977d89c7daae54d2c55698fc6aa03a06",
       "title": "Thumbnail",
       "description": "Preview of the default style."
     }

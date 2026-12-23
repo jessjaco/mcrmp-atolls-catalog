@@ -392,7 +392,12 @@ def write_geomorphology(polygons: gpd.GeoDataFrame, atolls: gpd.GeoDataFrame) ->
                             & (polygons.bounds.loc[:, "maxx"] - polygons.bounds.loc[:, "minx"] > 180)]
     print(f"polygons split at the antimeridian: {len(crossing)} in atolls {sorted(crossing.loc[:, 'atoll_id'].unique())}")
     out_dir = STAGING / "geomorphology"
-    write_geoparquet(polygons, out_dir / "mcrmp-atolls-geomorphology.parquet")
+    # Keep each atoll's polygons together in small row groups, so a filter on
+    # atoll_id reads one to three groups of about 2 MB instead of the whole file
+    write_geoparquet(
+        polygons, out_dir / "mcrmp-atolls-geomorphology.parquet",
+        sort_by=["atoll_id"], row_group_size=2_000,
+    )
     tile_cols = ["atoll", "l3_class", "l4_class", "rb_depth_class", "reef", "land", "depth_class", "area_km2"]
     write_pmtiles(
         {
@@ -416,13 +421,20 @@ def write_atolls(atolls: gpd.GeoDataFrame) -> None:
     )
 
 
-def write_geoparquet(frame: gpd.GeoDataFrame, path: Path) -> None:
-    """Hilbert-sorted GeoParquet 1.1 with a bbox covering column."""
+def write_geoparquet(
+    frame: gpd.GeoDataFrame, path: Path, sort_by: list[str] | None = None, row_group_size: int = 20_000
+) -> None:
+    """GeoParquet 1.1 with a bbox covering column, sorted by sort_by then Hilbert distance."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    frame = frame.iloc[np.argsort(frame.geometry.hilbert_distance(total_bounds=(-180, -90, 180, 90)))]
+    hilbert = frame.geometry.hilbert_distance(total_bounds=(-180, -90, 180, 90))
+    frame = (
+        frame.assign(hilbert=hilbert)
+        .sort_values([*(sort_by or []), "hilbert"], kind="stable")
+        .drop(columns="hilbert")
+    )
     frame.to_parquet(
         path, compression="zstd", schema_version="1.1.0", write_covering_bbox=True,
-        index=False, row_group_size=20_000,
+        index=False, row_group_size=row_group_size,
     )
     print(f"wrote {path.relative_to(ROOT)} ({len(frame)} rows, {path.stat().st_size / 1e6:.1f} MB)")
 
