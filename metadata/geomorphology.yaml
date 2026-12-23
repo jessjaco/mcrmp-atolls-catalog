@@ -31,8 +31,9 @@ processing_notes: >-
   Millennium-Codes-Reefbase-2023-Atoll-Codes.xlsx (10.23708/OKTEFB), which
   agrees with every polygon's own L4 label; (6) assign `atoll_id` by
   matching each shapefile to the nearest centroid in Lat-Long_atolls-598.csv
-  (all matches one-to-one, within 15 km); (7) write Hilbert-sorted
-  GeoParquet 1.1 with a bbox column, and PMTiles (zoom 0-14) with
+  (all matches one-to-one, within 15 km); (7) write GeoParquet 1.1 with a
+  bbox column, sorted by atoll_id and then Hilbert order, in row groups of
+  2,000 rows, and PMTiles (zoom 0-14) with
   tippecanoe, which also carry an `atolls` point layer for low zooms.
 
 known_issues: >-

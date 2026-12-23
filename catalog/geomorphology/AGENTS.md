@@ -9,8 +9,10 @@ down, and CI reruns them.
 `https://data.source.coop/numbersandstrings/mcrmp-atolls/geomorphology/mcrmp-atolls-geomorphology.parquet`
 
 GeoParquet 1.1, EPSG:4326, `MultiPolygon` geometry in column `geometry`, with a
-`bbox` covering column for spatial filters. Rows are Hilbert-sorted, so a bbox
-filter touches few row groups. Map tiles for display are in
+`bbox` covering column for spatial filters. Rows are sorted by `atoll_id`, then
+in Hilbert order within each atoll, and stored in row groups of 2,000 rows, so
+a filter on one `atoll_id` reads one or two row groups (three for
+`line-kiritimati`, the largest atoll). Map tiles for display are in
 `mcrmp-atolls-geomorphology.pmtiles` (layers `geomorphology` and `atolls`).
 
 ## Columns
